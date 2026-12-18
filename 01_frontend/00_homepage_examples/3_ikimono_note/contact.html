@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>おてがみ | こけまるの いきものノート</title>
+    <meta name="description" content="こけまるへのおてがみ（お問い合わせ）はこちら。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="おてがみ | こけまるの いきものノート">
+    <meta property="og:description" content="こけまるへのおてがみ（お問い合わせ）はこちら。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-contact">
+    <!-- ヘッダー（全ページ共通）：ノートの見出しと、色つきのインデックス（付せん） -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name"><span aria-hidden="true">🌿</span>こけまるの<br><b>いきものノート</b></a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">もくじ</button>
+            <nav aria-label="メインメニュー">
+                <ul class="nav-links" id="nav-links">
+                    <li class="tab-green"><a href="index.html">ひょうし</a></li>
+                    <li class="tab-yellow"><a href="about.html">じこしょうかい</a></li>
+                    <li class="tab-pink"><a href="works.html">けんきゅう</a></li>
+                    <li class="tab-blue"><a href="contact.html" class="current" aria-current="page">おてがみ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container narrow">
+        <h1 class="page-title"><mark>おてがみ</mark></h1>
+        <p class="lead">見つけた生き物のこと、作品の感想、しつもん、なんでも 書いてね。</p>
+
+        <!-- バックエンド編 04_form で action="/contact" method="post" にして、サーバーで受け取る。
+             06_flask_sqlalchemy で Contact テーブルに保存する（name・email・category・message） -->
+        <form class="letter" id="contact-form" action="#" method="post" novalidate>
+            <p class="letter-to">こけまる さんへ</p>
+            <div class="field">
+                <label for="name">おなまえ（ひっす）</label>
+                <input id="name" type="text" name="name" required maxlength="50" autocomplete="nickname">
+                <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+                <label for="email">メールアドレス（ひっす）</label>
+                <input id="email" type="email" name="email" required autocomplete="email">
+                <p class="error" id="email-error"></p>
+            </div>
+            <div class="field">
+                <label for="category">なんの おてがみ？</label>
+                <select id="category" name="category">
+                    <option value="discovery">生き物を 見つけたよ</option>
+                    <option value="feedback">作品の 感想</option>
+                    <option value="question">しつもん</option>
+                    <option value="other">その他</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="message">おてがみ（ひっす・10文字いじょう）</label>
+                <textarea id="message" name="message" rows="7" required minlength="10" maxlength="1000"></textarea>
+                <p class="error" id="message-error"></p>
+            </div>
+            <button type="submit" class="button">ポストに いれる 📮</button>
+
+            <!-- 送れたときに「うけつけ」のハンコが押される（script.js の 6） -->
+            <p class="stamp" id="contact-result" role="status"></p>
+        </form>
+    </main>
+
+    <!-- フッター（全ページ共通） -->
+    <footer class="site-footer">
+        <p class="footer-bugs" aria-hidden="true">🐜 🐜 🐜</p>
+        <p><small>&copy; 2026 こけまる ／ 生き物は、つかまえたら もとの場所に かえそう</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

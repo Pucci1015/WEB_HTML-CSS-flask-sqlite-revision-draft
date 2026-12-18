@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>かんさつしゃ しょうかい | こけまるの いきものノート</title>
+    <meta name="description" content="こけまるのプロフィールと、季節ごとの観察カレンダー。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="かんさつしゃ しょうかい | こけまるの いきものノート">
+    <meta property="og:description" content="こけまるのプロフィールと、季節ごとの観察カレンダー。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-about">
+    <!-- ヘッダー（全ページ共通）：ノートの見出しと、色つきのインデックス（付せん） -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name"><span aria-hidden="true">🌿</span>こけまるの<br><b>いきものノート</b></a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">もくじ</button>
+            <nav aria-label="メインメニュー">
+                <ul class="nav-links" id="nav-links">
+                    <li class="tab-green"><a href="index.html">ひょうし</a></li>
+                    <li class="tab-yellow"><a href="about.html" class="current" aria-current="page">じこしょうかい</a></li>
+                    <li class="tab-pink"><a href="works.html">けんきゅう</a></li>
+                    <li class="tab-blue"><a href="contact.html">おてがみ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title"><mark>かんさつしゃ しょうかい</mark></h1>
+
+        <!-- ノートのページ：横線と、左の赤い線を背景のグラデーションでかく -->
+        <section class="notebook" aria-labelledby="profile-title">
+            <div class="profile">
+                <img src="img/avatar.svg" alt="こけまるのアイコン" width="160" height="160">
+                <div>
+                    <h2 id="profile-title">こけまる</h2>
+                    <p>小学6年生。好きな場所は、雨あがりの 公園。虫めがねと ノートを いつも もち歩いています。生き物を 見つけたら、まず スケッチ。それから 図鑑で しらべて、Python で 記録を グラフにします。</p>
+                </div>
+            </div>
+
+            <h2>すきな いきもの ベスト3</h2>
+            <ol class="best3">
+                <li><span aria-hidden="true">🥇</span><b>ダンゴムシ</b>さわると まるくなる。迷路の実験で 大かつやく</li>
+                <li><span aria-hidden="true">🥈</span><b>アゲハチョウ</b>さなぎから 出てくる しゅんかんは 何回見ても すごい</li>
+                <li><span aria-hidden="true">🥉</span><b>オオサンショウウオ</b>生きている 化石。いつか 川で 見たい</li>
+            </ol>
+        </section>
+
+        <section aria-labelledby="calendar-title">
+            <h2 id="calendar-title" class="section-title">きせつの かんさつカレンダー</h2>
+            <div class="table-scroll">
+                <table class="calendar">
+                    <caption>こけまるの近所で、それぞれの季節に 見られる生き物</caption>
+                    <thead>
+                        <tr><th scope="col">季節</th><th scope="col">公園</th><th scope="col">川・田んぼ</th><th scope="col">夜</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr class="spring"><th scope="row">🌸 春</th><td>テントウムシ</td><td>オタマジャクシ</td><td>カエルの合唱</td></tr>
+                        <tr class="summer"><th scope="row">🌻 夏</th><td>セミ・アゲハ</td><td>ザリガニ</td><td>カブトムシ</td></tr>
+                        <tr class="autumn"><th scope="row">🍁 秋</th><td>トンボ・バッタ</td><td>メダカ</td><td>スズムシ</td></tr>
+                        <tr class="winter"><th scope="row">⛄ 冬</th><td>テントウムシの冬ごし</td><td>カモ</td><td>（おやすみ中）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section aria-labelledby="tools-title">
+            <h2 id="tools-title" class="section-title">かんさつの どうぐ</h2>
+            <ul class="tools">
+                <li><span aria-hidden="true">🔍</span>虫めがね<small>10倍。おばあちゃんにもらった</small></li>
+                <li><span aria-hidden="true">📓</span>観察ノート<small>いまは 7さつめ</small></li>
+                <li><span aria-hidden="true">📷</span>カメラ<small>家族のを かりている</small></li>
+                <li><span aria-hidden="true">💻</span>パソコン<small>記録を グラフにする</small></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- フッター（全ページ共通） -->
+    <footer class="site-footer">
+        <p class="footer-bugs" aria-hidden="true">🐜 🐜 🐜</p>
+        <p><small>&copy; 2026 こけまる ／ 生き物は、つかまえたら もとの場所に かえそう</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

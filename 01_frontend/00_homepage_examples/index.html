@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>自己紹介サイトの作例ギャラリー</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap">
+    <style>
+        :root { --c-bg: #f7f5f0; --c-text: #2b2b33; --c-line: #dedad0; --c-main: #5b5bd6; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; color: var(--c-text); background: var(--c-bg); font-family: 'Zen Maru Gothic', sans-serif; line-height: 1.8; }
+        .container { width: min(100% - 32px, 1100px); margin-inline: auto; padding-block: 40px; }
+        h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.3; margin: 0 0 8px; }
+        h2 { font-size: 1.4rem; margin-top: 56px; }
+        .lead { font-size: 1.05rem; }
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; list-style: none; padding: 0; counter-reset: step; }
+        .steps li { counter-increment: step; padding: 20px; background: white; border-radius: 16px; border: 2px solid var(--c-line); }
+        .steps li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; color: white; background: var(--c-main); border-radius: 50%; font-weight: 700; }
+        .steps b { display: block; font-size: 1.1rem; }
+        .steps small { color: #6b6b78; }
+        .sites { display: grid; gap: 32px; list-style: none; padding: 0; }
+        .site { display: grid; gap: 20px; padding: 20px; background: white; border-radius: 20px; border: 2px solid var(--c-line); }
+        .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .shots img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--c-line); display: block; transition: transform 0.2s; }
+        .shots a:hover img { transform: scale(1.03); }
+        .site h3 { margin: 0; font-size: 1.5rem; }
+        .theme { display: inline-block; padding: 0 12px; font-size: 0.85rem; font-weight: 700; color: white; background: var(--c-accent, var(--c-main)); border-radius: 999px; }
+        .site ul { padding-left: 1.2em; margin: 8px 0; }
+        .site .open { display: inline-block; margin-top: 8px; padding: 8px 20px; font-weight: 700; color: white; background: var(--c-accent, var(--c-main)); border-radius: 999px; text-decoration: none; }
+        .site .open:hover { opacity: 0.85; }
+        .new { color: #b0306a; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+        caption { text-align: left; padding-bottom: 8px; font-weight: 700; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+        thead th { background: var(--c-text); color: white; }
+        .table-scroll { overflow-x: auto; }
+        .table-scroll table { min-width: 640px; }
+        code { padding: 0 4px; background: #ecebf9; border-radius: 4px; font-size: 0.9em; }
+        pre { padding: 16px; background: #24243a; color: #f0f0ff; border-radius: 12px; overflow-x: auto; }
+        @media (min-width: 900px) { .site { grid-template-columns: 1.2fr 1fr; align-items: start; } }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>自己紹介サイトの 作例ギャラリー</h1>
+        <p class="lead">5人の「架空の小学6年生」が作った、という設定の自己紹介サイトです。どれも同じ4ページ（ホーム・プロフィール・制作実績・お問い合わせ）ですが、<b>好きなもの</b>が変わると、見た目も中身もこんなに変わります。そのまま まねするのではなく、アイデアの引き出しとして見てください。</p>
+
+        <h2>自分のテーマの見つけ方</h2>
+        <ol class="steps">
+            <li><b>好きなものを3つ書く</b><small>ゲーム・宇宙・虫・電車・おかし・サッカー・マンガ・動物…</small></li>
+            <li><b>それに関係する「見た目」を考える</b><small>ゲーム → ゲームの画面／電車 → 駅の看板や切符／虫 → 観察ノート</small></li>
+            <li><b>4つのページを、その世界の言葉で言いかえる</b><small>制作実績 →「ステージ」「ミッション」「車両基地」。作品がまだ無ければ「好きなもの紹介」や「これから作りたいもの」でもOK</small></li>
+        </ol>
+
+        <h2>5つの作例</h2>
+        <ul class="sites">
+            <li class="site" style="--c-accent: #7b2cbf">
+                <div class="shots">
+                    <a href="1_pixel_quest/index.html"><img src="_gallery/1_pixel_quest_index.jpg" alt="PIXEL QUEST のホーム" width="640" height="430"></a>
+                    <a href="1_pixel_quest/works.html"><img src="_gallery/1_pixel_quest_works.jpg" alt="PIXEL QUEST の制作実績" width="640" height="430"></a>
+                </div>
+                <div>
+                    <span class="theme">ゲームが好き</span>
+                    <h3>PIXEL QUEST（ぴくせる）</h3>
+                    <p>サイト全体が レトロゲームの画面。プロフィールは「ステータス画面」、制作実績は「ステージ選択」。</p>
+                    <ul>
+                        <li>タイトル画面：雲が流れ、キャラクターがぴょこぴょこ動く</li>
+                        <li>メッセージウィンドウ：あいさつが1文字ずつ出てくる</li>
+                        <li>ステータス：スキルの表にゲージ、タブで「そうび」「ぼうけんのきろく」</li>
+                        <li>好きなもの：Minecraft の持ち物のような 9マス</li>
+                    </ul>
+                    <p class="new">まだ習っていない技：@keyframes、steps()、box-shadow でドットの枠</p>
+                    <a class="open" href="1_pixel_quest/index.html">サイトを開く</a>
+                </div>
+            </li>
+            <li class="site" style="--c-accent: #1f6fd1">
+                <div class="shots">
+                    <a href="2_orbit/index.html"><img src="_gallery/2_orbit_index.jpg" alt="ORBIT のホーム" width="640" height="430"></a>
+                    <a href="2_orbit/works.html"><img src="_gallery/2_orbit_works.jpg" alt="ORBIT の制作実績" width="640" height="430"></a>
+                </div>
+                <div>
+                    <span class="theme">宇宙が好き</span>
+                    <h3>ORBIT（ほしの）</h3>
+                    <p>宇宙船のコックピットのような、暗くて光るデザイン。制作実績は「ミッションログ」。</p>
+                    <ul>
+                        <li>どのページも、うしろで星空がゆっくり流れる</li>
+                        <li>惑星のまわりを 衛星・月・すい星が回る（マウスを乗せると止まる）</li>
+                        <li>次の流星群までのカウントダウン、数字の数え上げ</li>
+                        <li>ミッションログ：線の左右にジグザグに並ぶ年表</li>
+                        <li>送信するとロケットが飛んでいく</li>
+                    </ul>
+                    <p class="new">まだ習っていない技：transform: rotate()、conic-gradient、backdrop-filter</p>
+                    <a class="open" href="2_orbit/index.html">サイトを開く</a>
+                </div>
+            </li>
+            <li class="site" style="--c-accent: #4f8a3c">
+                <div class="shots">
+                    <a href="3_ikimono_note/index.html"><img src="_gallery/3_ikimono_note_index.jpg" alt="いきものノートのホーム" width="640" height="430"></a>
+                    <a href="3_ikimono_note/works.html"><img src="_gallery/3_ikimono_note_works.jpg" alt="いきものノートの制作実績" width="640" height="430"></a>
+                </div>
+                <div>
+                    <span class="theme">生き物が好き</span>
+                    <h3>いきものノート（こけまる）</h3>
+                    <p>方眼ノートに写真を貼ったような、手書きふうのデザイン。プログラムだけでなく、自由研究も「作品」にしている。</p>
+                    <ul>
+                        <li>ホーム：テープで貼った写真が、机の上にちらばっている</li>
+                        <li>ボタンを押すたびに、ちがう豆知識が出る</li>
+                        <li>季節ごとの観察カレンダー（表）</li>
+                        <li>送信すると「うけつけました」のハンコが押される</li>
+                    </ul>
+                    <p class="new">まだ習っていない技：columns（段組み）、rotate、position: absolute で自由に配置</p>
+                    <a class="open" href="3_ikimono_note/index.html">サイトを開く</a>
+                </div>
+            </li>
+            <li class="site" style="--c-accent: #e07800">
+                <div class="shots">
+                    <a href="4_tokotoko_line/index.html"><img src="_gallery/4_tokotoko_line_index.jpg" alt="とことこ線のホーム" width="640" height="430"></a>
+                    <a href="4_tokotoko_line/works.html"><img src="_gallery/4_tokotoko_line_works.jpg" alt="とことこ線の制作実績" width="640" height="430"></a>
+                </div>
+                <div>
+                    <span class="theme">電車が好き</span>
+                    <h3>とことこ線（ゆうてつ）</h3>
+                    <p>駅にあるものを、そのままデザインにしたサイト。ナビゲーションが路線図になっている。</p>
+                    <ul>
+                        <li>ナビ：いまいるページの駅が「いまここ」になる。スマホでは縦の路線図</li>
+                        <li>ホーム：駅名標と、時計つきの電光掲示板</li>
+                        <li>1日のダイヤ：予定の長さだけ、ブロックが縦にのびる</li>
+                        <li>制作実績：作品が電車の車両になって連結され、横にスクロール</li>
+                        <li>お問い合わせ：切符の形。送信するとパンチの穴があく</li>
+                    </ul>
+                    <p class="new">まだ習っていない技：scroll-snap、radial-gradient で車輪、Grid の行を時間に見立てる</p>
+                    <a class="open" href="4_tokotoko_line/index.html">サイトを開く</a>
+                </div>
+            </li>
+            <li class="site" style="--c-accent: #e83e73">
+                <div class="shots">
+                    <a href="5_mogu_magazine/index.html"><img src="_gallery/5_mogu_magazine_index.jpg" alt="MOGU MAGAZINE のホーム" width="640" height="430"></a>
+                    <a href="5_mogu_magazine/works.html"><img src="_gallery/5_mogu_magazine_works.jpg" alt="MOGU MAGAZINE の制作実績" width="640" height="430"></a>
+                </div>
+                <div>
+                    <span class="theme">おかしが好き</span>
+                    <h3>MOGU MAGAZINE（もぐ）</h3>
+                    <p>ポップな雑誌の表紙のようなサイト。レシピ（おかし作りの実験）とプログラムを、同じ「作品」としてならべている。</p>
+                    <ul>
+                        <li>表紙：大きさのちがう記事のパネルを組み合わせる</li>
+                        <li>上の帯の文字が、ずっと流れ続ける</li>
+                        <li>おやつ占い、インタビュー形式のプロフィール</li>
+                        <li>制作実績：ときどき大きいカードがまざる雑誌レイアウト</li>
+                        <li>送信すると紙ふぶきが降る</li>
+                    </ul>
+                    <p class="new">まだ習っていない技：grid-template-areas、grid-auto-flow: dense、-webkit-text-stroke</p>
+                    <a class="open" href="5_mogu_magazine/index.html">サイトを開く</a>
+                </div>
+            </li>
+        </ul>
+
+        <h2>どの作例にも入っているもの</h2>
+        <p>見た目はバラバラですが、中身のしくみは全部同じです。どれも各章の「必須要件」を満たしています。</p>
+        <div class="table-scroll">
+            <table>
+                <caption>フロントエンド編の必須要件と、作例のどこにあるか</caption>
+                <thead>
+                    <tr><th scope="col">ステップ</th><th scope="col">必須要件</th><th scope="col">作例のどこ？</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">1（02章）</th><td>4ページ・共通のheaderとfooter・画像のalt・表・フォーム</td><td>表は、スキル表・ランキング・カレンダー・成績表など</td></tr>
+                    <tr><th scope="row">2（04章）</th><td>色の変数・Flexboxのヘッダー・Gridのカード・スマホ対応・:hover と :focus-visible</td><td><code>css/style.css</code> の最初に色の変数、最後に <code>@media</code></td></tr>
+                    <tr><th scope="row">3（10章）</th><td>ハンバーガーメニュー・絞り込み・入力チェック</td><td><code>js/script.js</code> の 1・3・5</td></tr>
+                    <tr><th scope="row">4（12章）</th><td><code>data/works.json</code> から fetch() で一覧を作る</td><td><code>js/script.js</code> の 2</td></tr>
+                    <tr><th scope="row">5（13章）</th><td>ファビコン・OGP</td><td>各ページの <code>&lt;head&gt;</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>バックエンド編で つながる場所</h2>
+        <p>あとでFlaskでサーバーを作るとき、作例のこの部分が そのまま使われます。自分のサイトにも、同じ部品を入れておきましょう。</p>
+        <div class="table-scroll">
+            <table>
+                <caption>フロントエンドの部品と、バックエンド編での行き先</caption>
+                <thead>
+                    <tr><th scope="col">フロントエンドの部品</th><th scope="col">バックエンド編で</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>全ページ共通の header・footer</td><td>03_template：<code>base.html</code> にまとめる</td></tr>
+                    <tr><td>制作実績の <code>data/works.json</code>（title・date・tags・description・detail・points）</td><td>06_flask_sqlalchemy：Work テーブルに移す。api：<code>/api/works</code> から fetch() する</td></tr>
+                    <tr><td>作品の詳細を出すモーダル</td><td>02_flask_basic：<code>/works/&lt;id&gt;</code> の詳細ページにする</td></tr>
+                    <tr><td>ホームの「お知らせ」（<code>id="news-list"</code>）</td><td>06_flask_sqlalchemy：News テーブルから作る</td></tr>
+                    <tr><td>お問い合わせフォーム（name・email・category・message）</td><td>04_form：サーバーで入力チェック。06：Contact テーブルに保存</td></tr>
+                    <tr><td>フッター</td><td>07_login：管理者ログインへのリンクを置き、作品・お知らせ・お問い合わせを管理画面から操作する</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>開き方</h2>
+        <p>制作実績は <code>fetch()</code> で読み込むので、ファイルをダブルクリックではなく、サーバーを起動して開きます。</p>
+        <pre>cd 01_frontend/00_homepage_examples
+python -m http.server 8000
+# → http://localhost:8000/</pre>
+    </main>
+</body>
+</html>

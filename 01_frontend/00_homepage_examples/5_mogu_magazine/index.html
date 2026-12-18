@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MOGU MAGAZINE ― おかしと プログラミングの マガジン</title>
+    <meta name="description" content="おかし作りとプログラミングが好きな、もぐの自己紹介マガジンです。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MOGU MAGAZINE ― おかしと プログラミングの マガジン">
+    <meta property="og:description" content="おかし作りとプログラミングが好きな、もぐの自己紹介マガジンです。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-index">
+    <!-- ヘッダー（全ページ共通）：雑誌の表紙のタイトル部分 -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name">MOGU<small>おかしと おえかきと プログラミングの マガジン</small></a>
+            <p class="issue">Vol.12<br>2026 WINTER</p>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+            <nav aria-label="メインメニュー">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="current" aria-current="page">表紙</a></li>
+                    <li><a href="about.html">インタビュー</a></li>
+                    <li><a href="works.html">作品カタログ</a></li>
+                    <li><a href="contact.html">おたより</a></li>
+                </ul>
+            </nav>
+        </div>
+        <!-- 流れる帯：同じ文を2回並べて、半分まで動かすと、つなぎ目なくくり返せる -->
+        <div class="marquee" aria-hidden="true">
+            <p><span>🍰 新作「パフェ組み立てゲーム」公開中！ 🍪 今月の特集はプリンの科学 🍩 おたより まってます 🍮</span><span>🍰 新作「パフェ組み立てゲーム」公開中！ 🍪 今月の特集はプリンの科学 🍩 おたより まってます 🍮</span></p>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="visually-hidden">MOGU MAGAZINE 表紙</h1>
+
+        <!-- 表紙：大きさのちがう記事のパネルを、grid-template-areas で配置する -->
+        <div class="cover-grid">
+            <article class="panel feature" aria-labelledby="feature-title">
+                <p class="label">今月の特集</p>
+                <h2 id="feature-title">プリンを<br><span>プログラミング</span>で<br>科学する！？</h2>
+                <p>たまごの数を変えると、かたさはどう変わる？ 10回作って、結果を Python でグラフにしました。</p>
+                <a class="button" href="works.html">作品カタログへ</a>
+                <img src="img/avatar.svg" alt="もぐのアイコン。コック帽をかぶって、プリンを持っている子どものイラスト" width="200" height="200">
+                <!-- くるくる回るシール -->
+                <p class="sticker" aria-hidden="true">NEW<br>作品<br>6こ</p>
+            </article>
+
+            <section class="panel hello" aria-labelledby="hello-title">
+                <h2 id="hello-title">はじめまして！</h2>
+                <p>おかし作りと プログラミングが好きな 小学6年生、<strong>もぐ</strong>です。作ったおかしと作品を、雑誌みたいに 紹介しています。</p>
+                <a href="about.html">インタビューを読む →</a>
+            </section>
+
+            <!-- おやつ占い：ボタンを押すと、結果がランダムに出る（script.js の 6） -->
+            <section class="panel fortune" aria-labelledby="fortune-title">
+                <h2 id="fortune-title">きょうの おやつ占い</h2>
+                <p class="fortune-result" id="fortune-result">🔮</p>
+                <button type="button" class="button" id="fortune-button">うらなう！</button>
+            </section>
+
+            <section class="panel ranking" aria-labelledby="ranking-title">
+                <h2 id="ranking-title">人気作品 TOP3</h2>
+                <ol>
+                    <li>パフェ組み立てゲーム</li>
+                    <li>おかしタイマー</li>
+                    <li>手作りプリン実験</li>
+                </ol>
+            </section>
+
+            <!-- お知らせ（編集部だより）：バックエンド編 06_flask_sqlalchemy で、DB の News テーブルから作るようにする -->
+            <section class="panel news" aria-labelledby="news-title">
+                <h2 id="news-title">編集部だより</h2>
+                <ul class="news-list" id="news-list">
+                    <li><time datetime="2026-12-12">12.12</time>「パフェ組み立てゲーム」を のせました</li>
+                    <li><time datetime="2026-11-25">11.25</time>インタビューに 好きなおやつ成績表を 追加</li>
+                    <li><time datetime="2026-11-08">11.08</time>MOGU MAGAZINE 創刊！</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- フッター（全ページ共通） -->
+    <footer class="site-footer">
+        <p class="footer-logo">MOGU</p>
+        <p><small>&copy; 2026 もぐ ／ 編集・デザイン・プログラム：もぐ（ひとりで作っています）</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

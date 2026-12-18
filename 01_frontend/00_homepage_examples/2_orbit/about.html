@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>クルー紹介 | ORBIT</title>
+    <meta name="description" content="ほしののプロフィール。好きな惑星と、得意なこと。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="クルー紹介 | ORBIT">
+    <meta property="og:description" content="ほしののプロフィール。好きな惑星と、得意なこと。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-about">
+    <!-- 動く星空（全ページ共通の背景）。3つの層を、ちがう速さで動かす -->
+    <div class="space" aria-hidden="true">
+        <div class="stars stars-small"></div>
+        <div class="stars stars-medium"></div>
+        <div class="stars stars-large"></div>
+    </div>
+
+    <!-- ヘッダー（全ページ共通） -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name">ORBIT<span>//HOSHINO</span></a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">メニュー</span></button>
+            <nav aria-label="メインメニュー">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html"><span>00</span>ホーム</a></li>
+                    <li><a href="about.html" class="current" aria-current="page"><span>01</span>クルー紹介</a></li>
+                    <li><a href="works.html"><span>02</span>ミッションログ</a></li>
+                    <li><a href="contact.html"><span>03</span>交信</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title"><span>CREW</span>クルー紹介</h1>
+
+        <div class="about-layout">
+            <!-- IDカード：ふちの虹色が回る -->
+            <section class="id-card" aria-labelledby="crew-name">
+                <p class="id-label">SPACE CREW ID</p>
+                <img src="img/avatar.svg" alt="ほしののアイコン。ヘルメットをかぶった宇宙飛行士のイラスト" width="160" height="160">
+                <h2 id="crew-name">ほしの <span>HOSHINO</span></h2>
+                <dl class="id-data">
+                    <div><dt>担当</dt><dd>星の観測・プログラム</dd></div>
+                    <div><dt>出身星</dt><dd>地球（日本）</dd></div>
+                    <div><dt>すきな食べ物</dt><dd>宇宙食のアイス</dd></div>
+                    <div><dt>夢</dt><dd>新しい星を見つけて名前をつける</dd></div>
+                </dl>
+            </section>
+
+            <div class="about-main">
+                <section aria-labelledby="skill-title">
+                    <h2 id="skill-title" class="section-title"><span>FUEL</span>とくいなこと</h2>
+                    <!-- 円のメーター：conic-gradient の角度を、CSS変数 --v で変える -->
+                    <ul class="gauges">
+                        <li style="--v: 75"><span class="gauge">75%</span>Python</li>
+                        <li style="--v: 55"><span class="gauge">55%</span>HTML/CSS</li>
+                        <li style="--v: 40"><span class="gauge">40%</span>JavaScript</li>
+                        <li style="--v: 90"><span class="gauge">90%</span>星座の知識</li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="planet-title">
+                    <h2 id="planet-title" class="section-title"><span>RANKING</span>好きな惑星ランキング</h2>
+                    <table class="rank-table">
+                        <caption>ほしのが選ぶ、好きな惑星ベスト5</caption>
+                        <thead>
+                            <tr><th scope="col">順位</th><th scope="col">惑星</th><th scope="col">好きなところ</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">1</th><td>🪐 土星</td><td>輪っかが、氷のつぶでできている</td></tr>
+                            <tr><th scope="row">2</th><td>🔴 火星</td><td>いつか人が住むかもしれない</td></tr>
+                            <tr><th scope="row">3</th><td>🟠 木星</td><td>大赤斑は地球より大きい台風</td></tr>
+                            <tr><th scope="row">4</th><td>🔵 海王星</td><td>風が太陽系でいちばん強い</td></tr>
+                            <tr><th scope="row">5</th><td>🌍 地球</td><td>やっぱり帰ってくる場所</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section aria-labelledby="faq-title">
+                    <h2 id="faq-title" class="section-title"><span>Q&amp;A</span>よく聞かれること</h2>
+                    <!-- details と summary：クリックで開いたり閉じたりする（JavaScript なしで動く） -->
+                    <details class="faq">
+                        <summary>宇宙を好きになったきっかけは？</summary>
+                        <p>小3のときに、おじいちゃんの望遠鏡で土星の輪っかを見たことです。本当に輪っかがあって、声が出ました。</p>
+                    </details>
+                    <details class="faq">
+                        <summary>プログラミングはどうやって始めたの？</summary>
+                        <p>Minecraft を Python で動かす教室に通い始めたのがきっかけです。いまは pygame で宇宙のゲームを作っています。</p>
+                    </details>
+                    <details class="faq">
+                        <summary>将来の夢は？</summary>
+                        <p>天文学者か、宇宙のゲームを作る人。どっちもやりたいです。</p>
+                    </details>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター（全ページ共通） -->
+    <footer class="site-footer">
+        <p class="footer-signal" aria-hidden="true">・・・ ━ ━ ━ ・・・</p>
+        <p><small>&copy; 2026 HOSHINO ／ 地球より発信中</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

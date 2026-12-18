@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>プロフィール駅 | とことこ線</title>
+    <meta name="description" content="ゆうてつのプロフィール。好きな車両と、1日のダイヤ。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="プロフィール駅 | とことこ線">
+    <meta property="og:description" content="ゆうてつのプロフィール。好きな車両と、1日のダイヤ。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-about">
+    <!-- ヘッダー（全ページ共通）：ナビゲーションを路線図にする。いまいるページの駅が大きくなる -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name"><span class="line-mark" aria-hidden="true">T</span>とことこ線</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">路線図 ☰</button>
+            <nav aria-label="メインメニュー">
+                <ol class="nav-links" id="nav-links">
+                    <li><a href="index.html"><span class="number">TK01</span>ホーム</a></li>
+                    <li><a href="about.html" class="current" aria-current="page"><span class="number">TK02</span>プロフィール</a></li>
+                    <li><a href="works.html"><span class="number">TK03</span>制作実績</a></li>
+                    <li><a href="contact.html"><span class="number">TK04</span>お問い合わせ</a></li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title"><span class="number">TK02</span>プロフィール駅</h1>
+
+        <div class="about-layout">
+            <section class="profile-card" aria-labelledby="profile-name">
+                <img src="img/avatar.svg" alt="ゆうてつのアイコン。運転士の帽子をかぶった子どものイラスト" width="160" height="160">
+                <h2 id="profile-name">ゆうてつ</h2>
+                <p>小学6年生。いちばん好きな時間は、先頭車両から 前の景色を見ること。夢は、電車の運転士か、鉄道のゲームを作る人。</p>
+                <ul class="badges">
+                    <li>🚄 新幹線派</li>
+                    <li>🗺️ 路線図コレクター</li>
+                    <li>🐍 Python</li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="train-title">
+                <h2 id="train-title" class="section-title">好きな車両ランキング</h2>
+                <table class="rank-table">
+                    <caption>ゆうてつが選ぶ、乗ってみたい・好きな車両</caption>
+                    <thead>
+                        <tr><th scope="col">順位</th><th scope="col">車両</th><th scope="col">好きなところ</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">1</th><td>🚄 新幹線</td><td>鼻が長いのは、トンネルの音を小さくするため</td></tr>
+                        <tr><th scope="row">2</th><td>🚂 SL（蒸気機関車）</td><td>汽笛と けむりが かっこいい</td></tr>
+                        <tr><th scope="row">3</th><td>🚋 路面電車</td><td>車といっしょに 道路を走る</td></tr>
+                        <tr><th scope="row">4</th><td>🛏️ 寝台特急</td><td>電車の中で 寝られる</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+
+        <!-- 1日のダイヤ：時刻表のように、時間を縦に並べる（Grid の行を時間に見立てる） -->
+        <section aria-labelledby="dia-title">
+            <h2 id="dia-title" class="section-title">ゆうてつの 1日のダイヤ（休みの日）</h2>
+            <ol class="diagram">
+                <li style="--start: 1; --end: 2" class="dia-blue"><time>7:00</time>起きる・朝ごはん</li>
+                <li style="--start: 2; --end: 4" class="dia-green"><time>8:00</time>駅で 電車の写真をとる</li>
+                <li style="--start: 4; --end: 6" class="dia-orange"><time>10:00</time>プログラミング（ゲーム作り）</li>
+                <li style="--start: 6; --end: 7" class="dia-blue"><time>12:00</time>昼ごはん</li>
+                <li style="--start: 7; --end: 10" class="dia-green"><time>13:00</time>Minecraft で 線路を作る</li>
+                <li style="--start: 10; --end: 12" class="dia-orange"><time>16:00</time>時刻表を 読む（たのしい）</li>
+            </ol>
+        </section>
+    </main>
+
+    <!-- フッター（全ページ共通）：線路の上を電車が走る -->
+    <footer class="site-footer">
+        <div class="rail" aria-hidden="true"><span class="mini-train">🚃🚃🚃🚃</span></div>
+        <p><small>&copy; 2026 ゆうてつ ／ 本日も とことこ線を ご利用いただき ありがとうございます</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

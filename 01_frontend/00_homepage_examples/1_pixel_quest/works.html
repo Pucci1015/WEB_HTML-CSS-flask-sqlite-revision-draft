@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ステージせんたく | PIXEL QUEST</title>
+    <meta name="description" content="ぴくせるが作ったゲームや作品の一覧です。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ステージせんたく | PIXEL QUEST">
+    <meta property="og:description" content="ぴくせるが作ったゲームや作品の一覧です。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-works">
+    <!-- ヘッダー（全ページ共通） -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name"><span class="coin" aria-hidden="true"></span>PIXEL QUEST</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰ MENU</button>
+            <nav aria-label="メインメニュー">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">はじめから<small>ホーム</small></a></li>
+                    <li><a href="about.html">ステータス<small>プロフィール</small></a></li>
+                    <li><a href="works.html" class="current" aria-current="page">ステージ<small>制作実績</small></a></li>
+                    <li><a href="contact.html">つうしん<small>お問い合わせ</small></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">ステージせんたく</h1>
+        <p class="lead">ぼくが つくった ゲームや 作品だよ。カードを おすと くわしく みられる。</p>
+
+        <!-- 絞り込み：data-tag と、カードの data-tags を比べる -->
+        <div class="filters" id="filters" aria-label="ジャンルでしぼりこむ">
+            <button type="button" class="active" data-tag="all">ぜんぶ</button>
+            <button type="button" data-tag="ゲーム">ゲーム</button>
+            <button type="button" data-tag="Python">Python</button>
+            <button type="button" data-tag="JavaScript">JavaScript</button>
+            <button type="button" data-tag="HTML/CSS">HTML/CSS</button>
+            <button type="button" data-tag="Minecraft">Minecraft</button>
+        </div>
+
+        <p id="works-status" class="status" role="status"></p>
+        <!-- data/works.json から JavaScript で作る（バックエンド編では DB の Work テーブルから） -->
+        <ul class="works-grid" id="works-list"></ul>
+
+        <!-- 作品の詳細（モーダル）：バックエンド編 02_flask_basic の /works/<id> のページにあたる -->
+        <dialog id="work-dialog" class="work-dialog" aria-labelledby="dialog-title">
+            <h2 id="dialog-title"></h2>
+            <p class="dialog-date">クリア日：<span id="dialog-date"></span></p>
+            <p id="dialog-detail"></p>
+            <h3>くふうした ところ</h3>
+            <ul id="dialog-points" class="points"></ul>
+            <ul id="dialog-tags" class="tag-list"></ul>
+            <button type="button" id="dialog-close" class="button">▶ とじる</button>
+        </dialog>
+    </main>
+
+    <!-- フッター（全ページ共通） -->
+    <footer class="site-footer">
+        <p class="footer-ground" aria-hidden="true"></p>
+        <p><small>&copy; 2026 ぴくせる ／ HTML・CSS・JavaScript でつくりました</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

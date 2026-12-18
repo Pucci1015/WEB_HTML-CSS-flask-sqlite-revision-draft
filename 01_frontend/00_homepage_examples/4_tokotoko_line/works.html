@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>車両基地（制作実績） | とことこ線</title>
+    <meta name="description" content="ゆうてつが作った作品を、車両のように連結して並べています。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="車両基地（制作実績） | とことこ線">
+    <meta property="og:description" content="ゆうてつが作った作品を、車両のように連結して並べています。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-works">
+    <!-- ヘッダー（全ページ共通）：ナビゲーションを路線図にする。いまいるページの駅が大きくなる -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name"><span class="line-mark" aria-hidden="true">T</span>とことこ線</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">路線図 ☰</button>
+            <nav aria-label="メインメニュー">
+                <ol class="nav-links" id="nav-links">
+                    <li><a href="index.html"><span class="number">TK01</span>ホーム</a></li>
+                    <li><a href="about.html"><span class="number">TK02</span>プロフィール</a></li>
+                    <li><a href="works.html" class="current" aria-current="page"><span class="number">TK03</span>制作実績</a></li>
+                    <li><a href="contact.html"><span class="number">TK04</span>お問い合わせ</a></li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title"><span class="number">TK03</span>車両基地</h1>
+        <p class="lead">作った作品を、電車のように 連結しています。横にスクロールして、車両を押すと くわしく見られます。</p>
+
+        <!-- 絞り込み：data-tag と、カードの data-tags を比べる -->
+        <div class="filters" id="filters" aria-label="種類で しぼりこむ">
+            <button type="button" class="active" data-tag="all">全車両</button>
+            <button type="button" data-tag="ゲーム">ゲーム</button>
+            <button type="button" data-tag="Python">Python</button>
+            <button type="button" data-tag="JavaScript">JavaScript</button>
+            <button type="button" data-tag="HTML/CSS">HTML/CSS</button>
+            <button type="button" data-tag="Minecraft">Minecraft</button>
+        </div>
+
+        <p id="works-status" class="status" role="status"></p>
+        <!-- data/works.json から JavaScript で作る（バックエンド編では DB の Work テーブルから）。
+             車両を横一列に連結して、横にスクロールする -->
+        <div class="depot">
+            <ul class="train" id="works-list"></ul>
+        </div>
+        <div class="scroll-buttons">
+            <button type="button" class="button" id="scroll-left" aria-label="左へ">◀ 後ろの車両</button>
+            <button type="button" class="button" id="scroll-right" aria-label="右へ">前の車両 ▶</button>
+        </div>
+
+        <!-- 作品の詳細（モーダル）：バックエンド編 02_flask_basic の /works/<id> のページにあたる -->
+        <dialog id="work-dialog" class="work-dialog" aria-labelledby="dialog-title">
+            <h2 id="dialog-title"></h2>
+            <p class="dialog-date">運行開始：<span id="dialog-date"></span></p>
+            <p id="dialog-detail"></p>
+            <h3>くふうした点</h3>
+            <ul id="dialog-points" class="points"></ul>
+            <ul id="dialog-tags" class="tag-list"></ul>
+            <button type="button" id="dialog-close" class="button">閉じる</button>
+        </dialog>
+    </main>
+
+    <!-- フッター（全ページ共通）：線路の上を電車が走る -->
+    <footer class="site-footer">
+        <div class="rail" aria-hidden="true"><span class="mini-train">🚃🚃🚃🚃</span></div>
+        <p><small>&copy; 2026 ゆうてつ ／ 本日も とことこ線を ご利用いただき ありがとうございます</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

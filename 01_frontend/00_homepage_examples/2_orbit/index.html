@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ORBIT ― 宇宙が好きな ほしの のサイト</title>
+    <meta name="description" content="宇宙と星が大好きな、ほしのの自己紹介サイトです。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ORBIT ― 宇宙が好きな ほしの のサイト">
+    <meta property="og:description" content="宇宙と星が大好きな、ほしのの自己紹介サイトです。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-index">
+    <!-- 動く星空（全ページ共通の背景）。3つの層を、ちがう速さで動かす -->
+    <div class="space" aria-hidden="true">
+        <div class="stars stars-small"></div>
+        <div class="stars stars-medium"></div>
+        <div class="stars stars-large"></div>
+    </div>
+
+    <!-- ヘッダー（全ページ共通） -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name">ORBIT<span>//HOSHINO</span></a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span class="visually-hidden">メニュー</span></button>
+            <nav aria-label="メインメニュー">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="current" aria-current="page"><span>00</span>ホーム</a></li>
+                    <li><a href="about.html"><span>01</span>クルー紹介</a></li>
+                    <li><a href="works.html"><span>02</span>ミッションログ</a></li>
+                    <li><a href="contact.html"><span>03</span>交信</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーロー：左に文字、右に回る惑星（広い画面では横並び） -->
+        <section class="hero container" aria-labelledby="hero-title">
+            <div class="hero-text">
+                <p class="eyebrow">MISSION 2026</p>
+                <h1 id="hero-title">宇宙のなぞを、<br><span class="gradient-text">自分の手で</span>しらべたい。</h1>
+                <p>はじめまして、<strong>ほしの</strong>です。星と宇宙が大好きな小学6年生。望遠鏡で見た惑星を、プログラミングで動かしたり、クイズにしたりしています。</p>
+                <a class="button" href="works.html">ミッションログを見る →</a>
+            </div>
+
+            <!-- 回る惑星：.orbit がくるくる回り、その上の端にある .moon がいっしょに回る -->
+            <div class="solar" aria-hidden="true">
+                <div class="planet"></div>
+                <div class="orbit orbit-1"><span class="moon">🛰️</span></div>
+                <div class="orbit orbit-2"><span class="moon">🌙</span></div>
+                <div class="orbit orbit-3"><span class="moon">☄️</span></div>
+            </div>
+        </section>
+
+        <!-- カウントダウン：script.js の 6 で毎秒書きかえる -->
+        <section class="container countdown-section" aria-labelledby="countdown-title">
+            <h2 id="countdown-title" class="section-title"><span>NEXT EVENT</span>ふたご座流星群まで あと</h2>
+            <p class="countdown" id="countdown">
+                <span><b id="cd-days">--</b>日</span>
+                <span><b id="cd-hours">--</b>時間</span>
+                <span><b id="cd-minutes">--</b>分</span>
+                <span><b id="cd-seconds">--</b>秒</span>
+            </p>
+        </section>
+
+        <!-- 数字：画面に入ったら 0 から数え上げる（script.js の 6） -->
+        <section class="container" aria-labelledby="stats-title">
+            <h2 id="stats-title" class="section-title"><span>DATA</span>ほしのを数字で見ると</h2>
+            <ul class="stats">
+                <li><b data-count="128">0</b>星を見た夜</li>
+                <li><b data-count="12">0</b>見つけた星座</li>
+                <li><b data-count="6">0</b>作った作品</li>
+                <li><b data-count="3">0</b>持っている望遠鏡</li>
+            </ul>
+        </section>
+
+        <!-- お知らせ：バックエンド編 06_flask_sqlalchemy で、DB の News テーブルから作るようにする -->
+        <section class="container" aria-labelledby="news-title">
+            <h2 id="news-title" class="section-title"><span>LOG</span>管制センターからの通信</h2>
+            <ul class="news-list terminal" id="news-list">
+                <li><time datetime="2026-12-14">2026-12-14</time>ふたご座流星群を観測。1時間で23個！</li>
+                <li><time datetime="2026-12-01">2026-12-01</time>MISSION「月の満ち欠けカレンダー」完了</li>
+                <li><time datetime="2026-11-15">2026-11-15</time>サイト ORBIT、打ち上げ成功</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- フッター（全ページ共通） -->
+    <footer class="site-footer">
+        <p class="footer-signal" aria-hidden="true">・・・ ━ ━ ━ ・・・</p>
+        <p><small>&copy; 2026 HOSHINO ／ 地球より発信中</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

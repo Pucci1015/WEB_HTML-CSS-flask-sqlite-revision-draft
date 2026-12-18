@@ -1,0 +1,164 @@
+/* 先生が話しながら進めるためのボックス（04_css_layout で試作。ほかの章でも使える） */
+.doc .t-box { border-radius:12px; padding:10px 16px; margin:14px 0; }
+.doc .t-box > .t-h { font-weight:bold; margin-bottom:6px; font-size:1.02em; }
+.doc .t-box p { margin:6px 0; }
+.doc .t-box ol, .doc .t-box ul { margin:6px 0; padding-left:1.4em; }
+.doc .t-box li { margin:4px 0; }
+.doc .t-goal { background:#e7f5ff; border:2px solid #74c0fc; }
+.doc .t-goal > .t-h { color:#1864ab; }
+.doc .t-ask { background:#fff9db; border:2px solid #fcc419; }
+.doc .t-ask > .t-h { color:#a46100; }
+.doc .t-ask .t-q { font-size:1.08em; font-weight:bold; }
+.doc .t-try { background:#ebfbee; border:2px solid #69db7c; }
+.doc .t-try > .t-h { color:#2b8a3e; }
+.doc .t-memo { background:#f1f3f5; border-left:6px solid #868e96; border-radius:6px; font-size:.95em; }
+.doc .t-memo > .t-h { color:#495057; }
+.doc .t-sum { background:#fff4e6; border:2px solid #ffa94d; }
+.doc .t-sum > .t-h { color:#d9480f; }
+.doc .t-howto { background:#f3f0ff; border:2px solid #b197fc; }
+.doc .t-howto > .t-h { color:#5f3dc4; }
+.doc .t-box details { background:#fff; border:1px solid #dee2e6; border-radius:8px; padding:4px 10px; margin:6px 0; }
+.doc .t-box details > summary { cursor:pointer; font-weight:bold; color:#495057; }
+.doc details.t-ref { background:#fff; border:2px dashed #adb5bd; border-radius:10px; padding:6px 14px; margin:14px 0; }
+.doc details.t-ref > summary { cursor:pointer; font-weight:bold; color:#495057; }
+.doc .t-say { font-size:.85em; color:#868e96; }
+/* ボックスモデルの図（プレゼントの箱） */
+.doc .t-bm { display:inline-block; font-size:14px; text-align:center; margin:8px 0; }
+.doc .t-bm .m { background:repeating-linear-gradient(45deg,#fff4e6,#fff4e6 6px,#ffe8cc 6px,#ffe8cc 12px); border:2px dashed #ffa94d; padding:10px 18px 18px; border-radius:8px; }
+.doc .t-bm .b { background:#495057; color:#fff; padding:6px 12px 12px; border-radius:4px; }
+.doc .t-bm .p { background:#b2f2bb; color:#1b4332; padding:6px 18px 18px; }
+.doc .t-bm .c { background:#a5d8ff; color:#0b3a66; padding:14px 22px; font-weight:bold; }
+.doc .t-bm small { display:block; }
+/* 9マスの並び（Minecraft の持ち物のような格子） */
+.doc .t-inv { display:grid; grid-template-columns:repeat(9, 34px); gap:4px; background:#c6c6c6; padding:6px; border-radius:6px; width:max-content; margin:8px 0; }
+.doc .t-inv span { width:34px; height:34px; background:#8b8b8b; border:2px solid #555; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+/* ライブエディタ（teach.js） */
+.doc .tl-box { background:#fff; border:2px solid #74c0fc; border-radius:14px; padding:12px 14px; margin:16px 0; box-shadow:0 2px 6px rgb(0 0 0 / .05); }
+.doc .tl-title { font-weight:bold; font-size:1.08em; color:#1864ab; margin-bottom:4px; }
+.doc .tl-note { margin:2px 0 8px; }
+.doc .tl-btns { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.doc .tl-btns button, .doc .tl-widths button { font-size:14px; padding:4px 12px; border-radius:999px; border:2px solid #74c0fc; background:#fff; cursor:pointer; }
+.doc .tl-btns button.on { background:#1c7ed6; border-color:#1c7ed6; color:#fff; }
+.doc .tl-btns .tl-reset { border-color:#ced4da; color:#868e96; }
+.doc .tl-main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; align-items:start; }
+.doc .tl-main.stack { grid-template-columns:1fr; }
+@media (max-width:800px) { .doc .tl-main { grid-template-columns:1fr; } }
+.doc .tl-lab { font-size:12px; color:#868e96; font-weight:bold; margin-bottom:2px; }
+.doc .tl-code textarea { width:100%; box-sizing:border-box; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; line-height:1.55; background:#212529; color:#f8f9fa; border:none; border-radius:8px; padding:10px 12px; resize:vertical; tab-size:4; white-space:pre; overflow-x:auto; }
+.doc .tl-frame { overflow:auto; max-width:100%; background:repeating-linear-gradient(45deg,#f8f9fa,#f8f9fa 8px,#f1f3f5 8px,#f1f3f5 16px); border-radius:8px; }
+.doc .tl-frame iframe { display:block; width:100%; border:2px solid #dee2e6; border-radius:8px; background:#fff; box-sizing:border-box; }
+.doc .tl-widths { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px; font-size:14px; }
+.doc .tl-widths input { width:160px; }
+.doc .tl-missions { background:#ebfbee; border-radius:10px; padding:6px 12px; margin-top:10px; }
+.doc .tl-missions ol { margin:4px 0; padding-left:1.4em; }
+.doc .tl-html { margin-top:8px; }
+.doc .tl-html summary { cursor:pointer; color:#868e96; font-size:14px; }
+/* ひとことで・おぼえること */
+.doc .t-one { font-size:1.15em; font-weight:bold; background:#fff9db; border-radius:10px; padding:8px 14px; margin:10px 0; }
+.doc .t-remember { background:#fff4e6; border:2px solid #ffa94d; border-radius:12px; padding:8px 14px; margin:14px 0; }
+.doc .t-remember b.h { color:#d9480f; }
+.doc .t-remember ul { margin:4px 0; padding-left:1.3em; }
+/* 練習問題 */
+.doc .t-q { background:#f3f0ff; border:2px solid #b197fc; border-radius:14px; padding:10px 14px; margin:16px 0; }
+.doc .t-q .t-qh { font-weight:bold; color:#5f3dc4; font-size:1.08em; }
+.doc .t-q ol { padding-left:1.4em; } .doc .t-q li { margin:6px 0; }
+.doc .t-q details { display:inline-block; margin-left:6px; vertical-align:top; }
+.doc .t-q details summary { cursor:pointer; color:#7048e8; font-size:14px; }
+.doc .t-q details[open] { display:block; background:#fff; border-radius:8px; padding:4px 10px; margin:4px 0; }
+.doc .t-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:8px 0; }
+@media (max-width:800px) { .doc .t-pair { grid-template-columns:1fr; } }
+.doc .t-pair figure { margin:0; } .doc .t-pair figcaption { font-weight:bold; font-size:14px; color:#495057; }
+.doc .t-pair iframe { width:100%; border:2px solid #dee2e6; border-radius:8px; background:#fff; }
+.doc .tl-con { background:#212529; color:#b2f2bb; border-radius:8px; margin-top:6px; padding:4px 10px; }
+.doc .tl-conh { font-size:12px; color:#adb5bd; }
+.doc .tl-con pre { margin:0; min-height:1.6em; max-height:180px; overflow:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14px; white-space:pre-wrap; color:#b2f2bb; background:none; }
+.doc .tl-con .err { color:#ffa8a8; }
+.doc .tl-run { font-size:13px; padding:1px 10px; border-radius:999px; border:2px solid #2f9e44; background:#2f9e44; color:#fff; cursor:pointer; margin-left:6px; }
+.doc .t-bmwrap { text-align:center; }
+.doc .t-bmwrap .t-bm { font-size:17px; min-width:min(100%,520px); }
+.doc .t-bmwrap .t-bm .m { padding:16px 28px 28px; } .doc .t-bmwrap .t-bm .b { padding:10px 22px 22px; } .doc .t-bmwrap .t-bm .p { padding:10px 30px 30px; } .doc .t-bmwrap .t-bm .c { padding:26px 30px; font-size:19px; }
+/* タグの図（01章） */
+.doc .t-tag { display:inline-block; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:28px; margin:10px 0; }
+.doc .t-tag > span { padding:4px 8px; border-radius:6px; }
+.doc .t-tag .o { background:#d0ebff; color:#1864ab; } .doc .t-tag .c { background:#fff3bf; }
+.doc .t-tagcap { display:flex; justify-content:space-between; gap:10px; font-family:sans-serif; font-size:13px; color:#495057; margin-top:4px; }
+/* ブラウザの絵（タブと中身） */
+.doc .t-tab { display:inline-block; text-align:left; border:2px solid #adb5bd; border-radius:10px; overflow:hidden; min-width:min(100%,460px); margin:8px 0; }
+.doc .t-tab .bar { background:#dee2e6; padding:6px 8px 0; }
+.doc .t-tab .tab { display:inline-block; background:#fff; border-radius:8px 8px 0 0; padding:4px 14px; font-size:14px; }
+.doc .t-tab .pg { background:#fff; padding:14px; }
+.doc pre.t-tree { display:inline-block; text-align:left; }
+.doc .t-q ul.t-tasks { list-style:none; padding-left:0.4em; } .doc .t-q ul.t-tasks > li > b { display:inline-block; min-width:3.2em; color:#5f3dc4; }
+.doc .t-tag .v { background:#d3f9d8; color:#2b8a3e; padding:4px 8px; border-radius:6px; }
+
+/* console だけのデモ（frame:false） */
+.doc .tl-box.noframe .tl-frame { position:absolute; width:1px; height:1px; overflow:hidden; opacity:0; pointer-events:none; }
+.doc .tl-box.noframe .tl-con { margin-top:0; }
+.doc .tl-box.noframe .tl-con pre { max-height:340px; min-height:4em; }
+.doc .tl-ls { background:#fff9db; color:#5c3c00; }
+.doc .tl-ls .tl-conh { color:#8a6d00; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.doc .tl-ls .tl-conh button { font:inherit; font-size:12px; padding:1px 8px; border:1px solid #e0b000; border-radius:6px; background:#fff; cursor:pointer; }
+.doc .tl-ls pre { color:#5c3c00; }
+
+/* ↺ コードを最初に・↻ 結果を最初から */
+.doc .tl-lab { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.doc .tl-lab .tl-reset, .doc .tl-lab .tl-again { margin-left:auto; font-size:12px; padding:1px 10px; border-radius:999px; border:1px solid #ced4da; background:#fff; color:#495057; cursor:pointer; font-weight:normal; }
+.doc .tl-lab .tl-run + .tl-reset { margin-left:auto; }
+/* いまのHTML（dom） */
+.doc .tl-dom { background:#f8f9fa; border:2px solid #dee2e6; border-radius:8px; margin-top:6px; padding:4px 10px; }
+.doc .tl-dom .tl-conh { color:#495057; }
+.doc .tl-dom mark { background:#ffec99; padding:0 3px; }
+.doc .tl-dom pre { margin:0; max-height:260px; overflow:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:1.5; white-space:pre; background:none; color:#343a40; }
+.doc .tl-dom pre span.chg { background:#ffec99; animation:tlflash 1.2s; }
+@keyframes tlflash { from { background:#ffd43b; } to { background:#ffec99; } }
+.doc .tl-css { margin-top:8px; } .doc .tl-css summary { cursor:pointer; color:#495057; font-size:14px; font-weight:bold; }
+.doc .tl-css pre { margin:4px 0 0; }
+/* 自動再生・キー操作（widgets.js の stepper） */
+.doc .wb:focus { outline:3px solid #a5d8ff; }
+.doc .wb-keys { font-size:12px; color:#868e96; margin-left:8px; }
+/* この節で使うプロパティの表（03・04章） */
+.doc .t-props { background:#f8f9fa; border:2px solid #ced4da; border-radius:12px; padding:6px 12px; margin:12px 0; }
+.doc .t-props b.h { color:#495057; }
+.doc .t-props table { margin:4px 0; }
+.doc .t-props td, .doc .t-props th { padding:4px 8px; vertical-align:middle; }
+.doc .t-props td:first-child code { font-weight:bold; color:#c2255c; }
+.doc .t-props .t-pv { font-size:14px; color:#495057; }
+/* Python と JavaScript を並べる（05章など） */
+.doc .t-pyjs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 2px; }
+@media (max-width:800px) { .doc .t-pyjs { grid-template-columns:1fr; } }
+.doc .t-pyjs figure { margin:0; border:2px solid #dee2e6; border-radius:10px; overflow:hidden; background:#fff; }
+.doc .t-pyjs figure:first-child { border-color:#a5d8ff; } .doc .t-pyjs figure:last-child { border-color:#ffe066; }
+.doc .t-pyjs figcaption { font-weight:bold; font-size:14px; padding:4px 10px; background:#e7f5ff; color:#1864ab; }
+.doc .t-pyjs figure:last-child figcaption { background:#fff9db; color:#8a6d00; }
+.doc .t-pyjs pre { margin:0; padding:8px 12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15px; line-height:1.6; background:#fff; color:#212529; white-space:pre; overflow-x:auto; border:none; }
+.doc .t-pyjs mark { background:#ffe066; border-radius:3px; padding:0 1px; }
+.doc .t-pyjs-cap { font-size:13px; color:#868e96; margin-bottom:10px; }
+.doc .t-pyjs.bad figure:first-child { border-color:#ffc9c9; } .doc .t-pyjs.bad figure:first-child figcaption { background:#fff5f5; color:#c92a2a; }
+.doc .t-pyjs.bad figure:last-child { border-color:#b2f2bb; } .doc .t-pyjs.bad figure:last-child figcaption { background:#ebfbee; color:#2b8a3e; }
+
+/* 練習問題を横（下）に固定する */
+.doc .tl-pinbtn { float:right; font-size:13px; padding:3px 12px; border-radius:999px; border:2px solid #7048e8; background:#fff; color:#5f3dc4; cursor:pointer; font-weight:bold; }
+.doc .tl-pinbtn:hover { background:#f3f0ff; }
+.doc .t-q.pinned .tl-pinbtn { display:none; }
+.doc .tl-pinhole { border:2px dashed #b197fc; border-radius:12px; padding:10px 14px; color:#5f3dc4; background:#f8f7ff; margin:16px 0; }
+.doc .tl-pinhole button { font:inherit; font-size:13px; padding:2px 10px; border-radius:999px; border:1px solid #b197fc; background:#fff; cursor:pointer; }
+body.tl-pinned-side .tl-pinhole .w::after { content:"右"; } body.tl-pinned-bottom .tl-pinhole .w::after { content:"下"; }
+.tl-pin { position:fixed; z-index:50; background:#fff; display:flex; flex-direction:column; box-shadow:0 0 0 2px #b197fc, 0 4px 24px rgb(0 0 0 / .15); }
+.tl-pin[hidden] { display:none; }
+.tl-pin.side { top:56px; right:0; bottom:0; width:var(--tl-pin); }
+.tl-pin.bottom { left:0; right:0; bottom:0; height:var(--tl-pin); }
+body.tl-pinned-side { padding-right:calc(var(--tl-pin) + 16px); }
+body.tl-pinned-bottom { padding-bottom:calc(var(--tl-pin) + 16px); }
+.tl-pinbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:6px 10px; background:#f3f0ff; border-bottom:2px solid #d0bfff; font-size:14px; }
+.tl-pinbar b { color:#5f3dc4; }
+.tl-pinhint { color:#868e96; font-size:12px; margin-right:auto; }
+.tl-pinbar button { font:inherit; font-size:13px; padding:2px 10px; border-radius:999px; border:1px solid #b197fc; background:#fff; color:#5f3dc4; cursor:pointer; }
+.tl-pinbar button.on { background:#7048e8; color:#fff; border-color:#7048e8; }
+.tl-pinbody { flex:1; overflow:auto; padding:0 12px; }
+.tl-pinbody .t-q { margin:10px 0; border:none; padding:4px 2px; }
+.tl-grip { position:absolute; background:transparent; }
+.tl-pin.side .tl-grip { left:-5px; top:0; bottom:0; width:10px; cursor:ew-resize; }
+.tl-pin.bottom .tl-grip { top:-5px; left:0; right:0; height:10px; cursor:ns-resize; }
+.tl-grip:hover, .tl-pin.drag .tl-grip { background:rgb(112 72 232 / .35); }
+.tl-pin.drag iframe { pointer-events:none; }
+@media (max-width:700px) { .tl-pin.side { width:100%; } body.tl-pinned-side { padding-right:16px; } }

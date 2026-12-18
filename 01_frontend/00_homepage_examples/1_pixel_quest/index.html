@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PIXEL QUEST 〜ぴくせるの ぼうけんのしょ〜</title>
+    <meta name="description" content="ゲームをつくるのが大好きな、ぴくせるの自己紹介サイトです。">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PIXEL QUEST 〜ぴくせるの ぼうけんのしょ〜">
+    <meta property="og:description" content="ゲームをつくるのが大好きな、ぴくせるの自己紹介サイトです。">
+    <meta property="og:image" content="img/avatar.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-index">
+    <!-- ヘッダー（全ページ共通） -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="site-name"><span class="coin" aria-hidden="true"></span>PIXEL QUEST</a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰ MENU</button>
+            <nav aria-label="メインメニュー">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="current" aria-current="page">はじめから<small>ホーム</small></a></li>
+                    <li><a href="about.html">ステータス<small>プロフィール</small></a></li>
+                    <li><a href="works.html">ステージ<small>制作実績</small></a></li>
+                    <li><a href="contact.html">つうしん<small>お問い合わせ</small></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- タイトル画面 -->
+        <section class="title-screen" aria-labelledby="title">
+            <div class="stars" aria-hidden="true"></div>
+            <div class="cloud cloud-1" aria-hidden="true"></div>
+            <div class="cloud cloud-2" aria-hidden="true"></div>
+            <h1 id="title" class="logo">PIXEL<br>QUEST</h1>
+            <p class="subtitle">〜 ぴくせるの ぼうけんのしょ 〜</p>
+            <img class="hero-avatar" src="img/avatar.svg" alt="ぴくせるのドット絵キャラクター。青いパーカーを着ている" width="160" height="160">
+            <a class="press-start" href="#menu">▶ PRESS START</a>
+            <div class="ground" aria-hidden="true"></div>
+        </section>
+
+        <!-- メッセージウィンドウ：文字が1文字ずつ出てくる（script.js の 6） -->
+        <section class="container" aria-labelledby="hello">
+            <h2 id="hello" class="visually-hidden">あいさつ</h2>
+            <div class="message-window">
+                <p class="speaker">ぴくせる</p>
+                <p id="message-text" data-text="やあ！ ぼくは ぴくせる。ゲームを つくるのが だいすきな 小学6年生だよ。Minecraft と Python で プログラミングを はじめて、いまは Web サイトづくりに ちょうせんちゅう。ゆっくり みていってね！">やあ！ ぼくは ぴくせる。ゲームを つくるのが だいすきな 小学6年生だよ。Minecraft と Python で プログラミングを はじめて、いまは Web サイトづくりに ちょうせんちゅう。ゆっくり みていってね！</p>
+                <span class="next-arrow" aria-hidden="true">▼</span>
+            </div>
+        </section>
+
+        <!-- メニュー -->
+        <section class="container" id="menu" aria-labelledby="menu-title">
+            <h2 id="menu-title" class="section-title">メニューを えらんでね</h2>
+            <ul class="menu-grid">
+                <li><a class="menu-card" href="about.html"><span class="menu-icon" aria-hidden="true">🛡️</span>ステータス<small>ぼくの つよさと すきなもの</small></a></li>
+                <li><a class="menu-card" href="works.html"><span class="menu-icon" aria-hidden="true">🎮</span>ステージ<small>つくった ゲームたち</small></a></li>
+                <li><a class="menu-card" href="contact.html"><span class="menu-icon" aria-hidden="true">📡</span>つうしん<small>かんそうを おくる</small></a></li>
+            </ul>
+        </section>
+
+        <!-- お知らせ：バックエンド編 06_flask_sqlalchemy で、DB の News テーブルから作るようにする -->
+        <section class="container" aria-labelledby="news-title">
+            <h2 id="news-title" class="section-title">おしらせ</h2>
+            <ul class="news-list" id="news-list">
+                <li><time datetime="2026-12-10">2026.12.10</time>ステージ6「タイピングにんじゃ」を ついか！</li>
+                <li><time datetime="2026-11-23">2026.11.23</time>ステータス画面に「そうび」タブを ついかした</li>
+                <li><time datetime="2026-11-01">2026.11.01</time>PIXEL QUEST、オープン！</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- フッター（全ページ共通） -->
+    <footer class="site-footer">
+        <p class="footer-ground" aria-hidden="true"></p>
+        <p><small>&copy; 2026 ぴくせる ／ HTML・CSS・JavaScript でつくりました</small></p>
+        <!-- バックエンド編 07_login：ここに管理者ログイン（/login）へのリンクを置く -->
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

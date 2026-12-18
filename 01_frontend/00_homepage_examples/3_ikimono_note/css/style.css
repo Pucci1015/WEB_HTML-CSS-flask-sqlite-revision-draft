@@ -1,0 +1,877 @@
+/* ==========================================================
+   いきものノート：方眼ノートとスクラップブックふうのデザイン
+   見どころ
+     ・方眼紙の背景：linear-gradient を縦と横に2枚重ねる
+     ・マスキングテープ：::before に半透明の四角をのせ、少しかたむける
+     ・ちらばった写真：広い画面では position: absolute で置き、rotate でかたむける
+     ・作品のラベル：columns（段組み）で、高さのちがうカードをすき間なく並べる
+   ========================================================== */
+
+/* ---------- 色・サイズの変数 ---------- */
+:root {
+    --c-bg: #fbf7ec;        /* 背景（ノートの紙） */
+    --c-text: #3b2f2a;      /* 文字（こげ茶のインク） */
+    --c-line: #d9cfb8;      /* 枠線 */
+    --c-main: #4f8a3c;      /* メイン（葉っぱの緑） */
+    --c-accent: #e2574c;    /* アクセント（テントウムシの赤） */
+    --c-tape: rgb(255 214 102 / 0.7);
+    --c-tape-pink: rgb(255 158 180 / 0.7);
+    --c-tape-blue: rgb(130 190 255 / 0.7);
+    --hand: 'Klee One', cursive;
+    --round: 'Zen Maru Gothic', sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* 方眼紙：うすい線を 24px ごとに、縦と横に引く */
+body {
+    margin: 0;
+    color: var(--c-text);
+    font-family: var(--round);
+    line-height: 1.9;
+    background-color: var(--c-bg);
+    background-image:
+        linear-gradient(rgb(120 170 200 / 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(120 170 200 / 0.15) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--c-main);
+}
+
+.container {
+    width: min(100% - 32px, 1040px);
+    margin-inline: auto;
+    padding-block: 32px;
+}
+
+.narrow {
+    width: min(100% - 32px, 640px);
+}
+
+/* 蛍光ペン：文字の下半分だけに色をぬる */
+mark {
+    background: linear-gradient(transparent 55%, rgb(255 230 80 / 0.8) 55%);
+    color: inherit;
+    padding: 0 4px;
+}
+
+h1, h2, h3 {
+    font-family: var(--hand);
+    font-weight: 600;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+    background: #fffdf6;
+    border-bottom: 2px dashed var(--c-line);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: min(100% - 32px, 1040px);
+    margin-inline: auto;
+    padding-top: 12px;
+}
+
+.site-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--hand);
+    font-size: 0.9rem;
+    line-height: 1.2;
+    color: var(--c-text);
+    text-decoration: none;
+    padding-bottom: 12px;
+}
+
+.site-name span {
+    font-size: 2rem;
+}
+
+.site-name b {
+    font-size: 1.4rem;
+    color: var(--c-main);
+}
+
+.nav-toggle {
+    font: inherit;
+    font-family: var(--hand);
+    padding: 4px 16px;
+    margin-bottom: 12px;
+    background: var(--c-tape);
+    border: none;
+    transform: rotate(2deg);
+    cursor: pointer;
+}
+
+.site-header nav {
+    width: 100%;
+}
+
+.nav-links {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 12px;
+}
+
+.nav-links.open {
+    display: grid;
+    gap: 6px;
+}
+
+/* 付せんのインデックス：4色。:nth-child で色を変えてもよいが、ここではクラスで分けた */
+.nav-links li {
+    --tab: #cfe8c4;
+}
+
+.nav-links .tab-yellow { --tab: #ffeaa0; }
+.nav-links .tab-pink   { --tab: #ffd0dc; }
+.nav-links .tab-blue   { --tab: #cde5ff; }
+
+.nav-links a {
+    display: block;
+    padding: 6px 16px;
+    font-family: var(--hand);
+    font-weight: 600;
+    color: var(--c-text);
+    text-decoration: none;
+    background: var(--tab);
+    border-radius: 8px 8px 0 0;
+    transition: transform 0.2s;
+}
+
+.nav-links a:hover {
+    transform: translateY(-3px);
+}
+
+.nav-links a.current {
+    box-shadow: inset 0 -4px 0 var(--c-text);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 3px;
+}
+
+/* ---------- 共通の部品 ---------- */
+.button {
+    display: inline-block;
+    padding: 10px 24px;
+    font: inherit;
+    font-weight: 700;
+    color: white;
+    background: var(--c-main);
+    border: 2px solid var(--c-text);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--c-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--c-text);
+}
+
+.button.small {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+}
+
+.page-title {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    margin: 8px 0;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-top: 48px;
+}
+
+.section-title::before {
+    content: '🌱 ';
+}
+
+.lead {
+    font-family: var(--hand);
+}
+
+/* テープを貼る（::before）。いろいろな所で使う */
+.photo::before,
+.sticky-note::before,
+.work-open::before,
+.notebook::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 90px;
+    height: 26px;
+    background: var(--c-tape);
+    transform: translateX(-50%) rotate(-4deg);
+}
+
+/* ---------- ひょうし（ホーム） ---------- */
+.cover {
+    display: grid;
+    gap: 32px;
+    width: min(100% - 32px, 1040px);
+    margin-inline: auto;
+    padding-block: 40px;
+}
+
+.date-stamp {
+    display: inline-block;
+    margin: 0;
+    padding: 0 12px;
+    font-family: var(--hand);
+    color: var(--c-accent);
+    border: 2px solid var(--c-accent);
+    border-radius: 4px;
+    transform: rotate(-3deg);
+}
+
+.cover h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1.35;
+    margin: 12px 0;
+}
+
+.polaroids {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ポラロイド写真：白いふち。下だけ広い */
+.photo {
+    position: relative;
+    display: grid;
+    padding: 10px 10px 8px;
+    background: white;
+    box-shadow: 0 6px 16px rgb(60 40 20 / 0.18);
+    transform: rotate(var(--r, -3deg));
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.photo:nth-child(even) {
+    --r: 4deg;
+}
+
+.photo:nth-child(even)::before {
+    background: var(--c-tape-pink);
+}
+
+.photo:hover {
+    transform: rotate(0) scale(1.08);
+    box-shadow: 0 16px 30px rgb(60 40 20 / 0.25);
+    z-index: 2;
+}
+
+.photo-pic,
+.photo img {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: 100%;
+    font-size: 4rem;
+    object-fit: cover;
+    background: linear-gradient(135deg, #e6f2d9, #cde5c0);
+}
+
+.p2 .photo-pic { background: linear-gradient(135deg, #fff1c9, #ffd88a); }
+.p4 .photo-pic { background: linear-gradient(135deg, #d7ecff, #b4d8f5); }
+.p5 .photo-pic { background: linear-gradient(135deg, #f1e0cf, #d9b998); }
+
+.caption {
+    font-family: var(--hand);
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.p3 {
+    grid-column: span 2;
+    width: 60%;
+    justify-self: center;
+}
+
+/* ふせんと、おしらせ */
+.home-notes {
+    display: grid;
+    gap: 40px;
+}
+
+.sticky-note {
+    position: relative;
+    padding: 24px;
+    background: #fff5a8;
+    box-shadow: 0 8px 14px rgb(60 40 20 / 0.15);
+    transform: rotate(-1.5deg);
+}
+
+.sticky-note h2 {
+    margin: 0;
+}
+
+#fact-text {
+    font-family: var(--hand);
+    font-size: 1.3rem;
+    min-height: 3.8em;
+}
+
+#fact-text.pop {
+    animation: pop 0.4s;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+}
+
+.news-paper h2 {
+    margin-top: 0;
+}
+
+.news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.news-list li {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--c-line);
+}
+
+.news-list time {
+    font-family: var(--hand);
+    font-weight: 600;
+    color: var(--c-accent);
+    min-width: 3em;
+}
+
+/* ---------- じこしょうかい ---------- */
+/* ノートの1ページ：横線（行）と、左の赤い線 */
+.notebook {
+    position: relative;
+    padding: 32px 24px 24px 56px;
+    background-color: white;
+    background-image:
+        linear-gradient(90deg, transparent 40px, rgb(226 87 76 / 0.5) 40px 42px, transparent 42px),
+        repeating-linear-gradient(transparent 0 31px, #cfe0ee 31px 32px);
+    line-height: 32px;
+    box-shadow: 0 8px 20px rgb(60 40 20 / 0.12);
+}
+
+.notebook h2 {
+    margin: 0;
+    line-height: 32px;
+    padding-top: 32px;
+}
+
+.profile {
+    display: grid;
+    gap: 16px;
+}
+
+.profile h2 {
+    padding-top: 0;
+    font-size: 2rem;
+    color: var(--c-main);
+}
+
+.profile p {
+    margin: 0;
+}
+
+.profile img {
+    width: 140px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 0 0 2px var(--c-line);
+}
+
+.best3 {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.best3 li {
+    display: grid;
+    grid-template-columns: 2.2em 1fr;
+    column-gap: 4px;
+}
+
+.best3 span {
+    grid-row: span 2;
+    font-size: 1.8rem;
+}
+
+.best3 b {
+    font-family: var(--hand);
+    font-size: 1.2rem;
+}
+
+/* 表：横に長いので、せまい画面では横スクロールさせる */
+.table-scroll {
+    overflow-x: auto;
+}
+
+.calendar {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: separate;
+    border-spacing: 6px;
+}
+
+.calendar caption {
+    text-align: left;
+    font-family: var(--hand);
+}
+
+.calendar th,
+.calendar td {
+    padding: 12px;
+    border-radius: 12px;
+    background: white;
+    text-align: center;
+}
+
+.calendar thead th {
+    background: var(--c-text);
+    color: white;
+}
+
+.calendar tbody th {
+    font-family: var(--hand);
+    font-size: 1.1rem;
+}
+
+.spring th { background: #ffd9e3; }
+.summer th { background: #c9f0b8; }
+.autumn th { background: #ffd8a8; }
+.winter th { background: #dbe8ff; }
+
+.calendar td {
+    transition: transform 0.2s;
+}
+
+.calendar td:hover {
+    transform: scale(1.08) rotate(-2deg);
+    background: #fffbd6;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+
+.tools li {
+    display: grid;
+    justify-items: center;
+    padding: 20px 12px;
+    text-align: center;
+    background: white;
+    border: 2px dashed var(--c-line);
+    border-radius: 16px;
+}
+
+.tools span {
+    font-size: 2.4rem;
+}
+
+.tools small {
+    color: #7a6a5a;
+}
+
+/* ---------- けんきゅう（制作実績） ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 24px 40px;
+}
+
+.filters button {
+    padding: 4px 16px;
+    font: inherit;
+    font-family: var(--hand);
+    font-weight: 600;
+    color: var(--c-text);
+    background: white;
+    border: 2px solid var(--c-text);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    background: #eef7e8;
+}
+
+.filters button.active {
+    background: var(--c-text);
+    color: white;
+}
+
+.status {
+    font-family: var(--hand);
+}
+
+.status.error,
+.error {
+    color: var(--c-accent);
+}
+
+/* 段組み：2段・3段に分けて、カードを上から順につめる */
+.scrapbook {
+    columns: 1;
+    column-gap: 32px;
+    list-style: none;
+    padding: 0;
+}
+
+.work-card {
+    break-inside: avoid;   /* カードが段の途中で切れないようにする */
+    margin-bottom: 40px;
+    animation: drop 0.5s both;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes drop {
+    from { opacity: 0; transform: translateY(-20px) rotate(-8deg); }
+}
+
+.work-card.hidden {
+    display: none;
+}
+
+/* 標本ラベルのようなカード */
+.work-open {
+    --r: -1.5deg;
+    --pic: '🔍';
+    position: relative;
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    padding: 28px 20px 20px;
+    font: inherit;
+    color: var(--c-text);
+    text-align: left;
+    background: white;
+    border: none;
+    box-shadow: 0 6px 16px rgb(60 40 20 / 0.15);
+    transform: rotate(var(--r));
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.work-card:nth-child(3n + 2) .work-open { --r: 1.5deg; }
+.work-card:nth-child(3n) .work-open { --r: -0.5deg; }
+.work-card:nth-child(even) .work-open::before { background: var(--c-tape-blue); }
+
+.work-open:hover {
+    transform: rotate(0) scale(1.03);
+}
+
+/* タグによって、ちがう絵を出す（[data-tags~="..."] は、空白で区切られた中にその言葉があるか） */
+.work-card[data-tags~="図鑑"] .work-open { --pic: '📖'; }
+.work-card[data-tags~="自由研究"] .work-open { --pic: '🧪'; }
+.work-card[data-tags~="Minecraft"] .work-open { --pic: '⛏️'; }
+.work-card[data-tags~="JavaScript"] .work-open { --pic: '❓'; }
+
+.work-open::after {
+    content: var(--pic);
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 2.4rem;
+}
+
+.work-number {
+    font-family: var(--hand);
+    font-weight: 600;
+    color: var(--c-accent);
+}
+
+.work-number::before {
+    content: 'No.';
+}
+
+.work-open h2 {
+    margin: 0;
+    padding-right: 48px;
+    font-size: 1.35rem;
+    line-height: 1.4;
+    border-bottom: 2px solid var(--c-text);
+}
+
+.work-date {
+    font-family: var(--hand);
+    font-size: 0.85rem;
+    color: #7a6a5a;
+}
+
+.work-description {
+    margin: 0;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.tag-list li {
+    padding: 0 10px;
+    font-size: 0.8rem;
+    background: #eef7e8;
+    border: 1px solid var(--c-main);
+    border-radius: 4px;
+}
+
+/* モーダル：図鑑の1ページ */
+.work-dialog {
+    width: min(100% - 32px, 560px);
+    padding: 32px;
+    color: var(--c-text);
+    background-color: white;
+    background-image: repeating-linear-gradient(transparent 0 31px, #e3edf5 31px 32px);
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+}
+
+.work-dialog::backdrop {
+    background: rgb(59 47 42 / 0.5);
+}
+
+.work-dialog h2 {
+    margin-top: 0;
+    font-size: 1.6rem;
+}
+
+.dialog-date {
+    font-family: var(--hand);
+    color: var(--c-accent);
+}
+
+.points li::marker {
+    content: '✏️ ';
+}
+
+/* ---------- おてがみ（お問い合わせ） ---------- */
+.letter {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    padding: 32px 28px;
+    margin-top: 24px;
+    background: #fffdf7;
+    border: 1px solid var(--c-line);
+    box-shadow: 0 10px 24px rgb(60 40 20 / 0.12);
+}
+
+/* 便せんのふち：赤と青のななめのしま（エアメール） */
+.letter::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    background: repeating-linear-gradient(45deg, var(--c-accent) 0 12px, white 12px 24px, #3a7bd5 24px 36px, white 36px 48px);
+}
+
+.letter-to {
+    margin: 0;
+    font-family: var(--hand);
+    font-size: 1.4rem;
+}
+
+.field label {
+    display: block;
+    font-family: var(--hand);
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px 4px;
+    font: inherit;
+    font-family: var(--hand);
+    font-size: 1.1rem;
+    color: var(--c-text);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--c-line);
+}
+
+textarea {
+    background: repeating-linear-gradient(transparent 0 35px, var(--c-line) 35px 36px);
+    line-height: 36px;
+    border-bottom: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--c-main);
+    background-color: #f4faef;
+}
+
+.invalid {
+    border-color: var(--c-accent);
+}
+
+.field .error {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.letter .button {
+    justify-self: start;
+}
+
+/* ハンコ：送れたら、大きいところから ぽん！と押される */
+.stamp {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    margin: 0;
+    font-family: var(--hand);
+    font-weight: 600;
+    color: var(--c-accent);
+    pointer-events: none;
+}
+
+.stamp.show {
+    padding: 8px 16px;
+    border: 4px double var(--c-accent);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.85);
+    animation: stamp 0.4s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+
+@keyframes stamp {
+    from { transform: scale(3) rotate(-30deg); opacity: 0; }
+    to   { transform: scale(1) rotate(-12deg); opacity: 1; }
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+    overflow: hidden;   /* 歩くアリが、画面の横にはみ出さないようにする */
+    margin-top: 48px;
+    padding: 24px 16px;
+    text-align: center;
+    border-top: 2px dashed var(--c-line);
+}
+
+.footer-bugs {
+    margin: 0;
+    animation: walk 12s linear infinite;
+}
+
+@keyframes walk {
+    from { transform: translateX(-40vw); }
+    to   { transform: translateX(40vw); }
+}
+
+/* ---------- タブレット以上（768px） ---------- */
+@media (min-width: 768px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .site-header nav {
+        width: auto;
+        align-self: flex-end;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 6px;
+        padding: 0;
+    }
+
+    .home-notes {
+        grid-template-columns: 1fr 1.3fr;
+        align-items: start;
+    }
+
+    .profile {
+        grid-template-columns: 160px 1fr;
+    }
+
+    .scrapbook {
+        columns: 2;
+    }
+}
+
+/* ---------- 広い画面（1100px 以上）：写真を机の上にちらす ---------- */
+@media (min-width: 1100px) {
+    .cover {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        min-height: 620px;
+    }
+
+    .polaroids {
+        position: relative;
+        display: block;
+        height: 560px;
+    }
+
+    .photo {
+        position: absolute;
+        width: 190px;
+    }
+
+    .p1 { top: 0;     left: 4%;  --r: -8deg; }
+    .p2 { top: 20px;  left: 52%; --r: 6deg; }
+    .p3 { top: 170px; left: 26%; --r: -2deg; width: 220px; z-index: 1; }
+    .p4 { top: 330px; left: 0;   --r: 5deg; }
+    .p5 { top: 340px; left: 58%; --r: -6deg; }
+
+    .scrapbook {
+        columns: 3;
+    }
+}
+
+/* ---------- 動きを減らす設定のとき ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

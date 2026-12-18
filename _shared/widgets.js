@@ -35,7 +35,7 @@ window.WB = (function () {
     const root = h(`<div class="wb"><div class="wb-title">${cfg.title}</div>
       <div class="wb-stage">${nodes}</div>
       <div class="wb-caption">▶ を押すと始まります</div>
-      <div class="wb-ctl"><button class="main wb-play">▶ 再生</button><button class="wb-next">次へ ▷</button><button class="wb-reset">↺ 最初から</button><span class="wb-step"></span></div></div>`);
+      <div class="wb-ctl"><button class="main wb-play">▶ 再生</button><button class="wb-next">次へ ▷</button><button class="wb-reset">↺ 最初から</button><span class="wb-step"></span><span class="wb-keys">キー：→ で次へ</span></div></div>`);
     host.replaceWith(root);
     const stage = $(".wb-stage", root), cap = $(".wb-caption", root), stepLabel = $(".wb-step", root);
     let idx = 0, token = 0;
@@ -60,6 +60,8 @@ window.WB = (function () {
     $(".wb-next", root).onclick = async () => { token++; if (idx >= cfg.steps.length) idx = 0; await runStep(idx); idx++; };
     $(".wb-reset", root).onclick = () => { token++; idx = 0; api.clearAll(); cap.textContent = "▶ を押すと始まります"; stepLabel.textContent = ""; };
     $(".wb-play", root).onclick = async () => { token++; const my = token; api.clearAll(); idx = 0; for (let i = 0; i < cfg.steps.length; i++) { if (!(await runStep(i)) || my !== token) return; idx = i + 1; await sleep(500); } };
+    root.tabIndex = 0;
+    root.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); $(".wb-next", root).click(); } else if (e.key === "Home") { e.preventDefault(); $(".wb-reset", root).click(); } });
     return root;
   }
 
@@ -84,8 +86,8 @@ window.WB = (function () {
       <div class="wb-step-grid"><pre class="wb-code wb-lines">${cfg.code.map((l, i) => `<span class="wb-ln" data-i="${i}">${esc(l) || " "}</span>`).join("")}</pre>
         <div class="wb-side"><div class="wb-vars"></div><div class="wb-out"><b>🖥️ コンソール</b><div class="wb-outbody"></div></div></div></div>
       <div class="wb-caption">▶ 次へ を押すと、1行ずつ進みます</div>
-      <div class="wb-ctl"><button class="wb-back">◁ 戻る</button><button class="main wb-fwd">次へ ▷</button><button class="wb-reset">↺ 最初から</button><span class="wb-step"></span></div></div>`);
-    let i = -1;
+      <div class="wb-ctl"><button class="wb-back">◁ 戻る</button><button class="main wb-fwd">次へ ▷</button><button class="wb-reset">↺ 最初から</button><button class="wb-auto">▶ 自動再生</button><span class="wb-step"></span><span class="wb-keys">キー：← →（クリックしてから）</span></div></div>`);
+    let i = -1, timer = null;
     const render = () => {
       el.querySelectorAll(".wb-ln").forEach((x) => x.classList.toggle("cur", i >= 0 && +x.dataset.i === cfg.steps[i].line));
       const s = i >= 0 ? cfg.steps[i] : { vars: {}, out: [], note: "▶ 次へ を押すと、1行ずつ進みます" };
@@ -97,7 +99,20 @@ window.WB = (function () {
     };
     const go = (d) => { i = Math.max(-1, Math.min(cfg.steps.length - 1, i + d)); render(); };
     el.querySelector(".wb-fwd").onclick = () => go(1); el.querySelector(".wb-back").onclick = () => go(-1);
-    el.querySelector(".wb-reset").onclick = () => { i = -1; render(); };
+    const stop = () => { clearInterval(timer); timer = null; el.querySelector(".wb-auto").textContent = "▶ 自動再生"; };
+    el.querySelector(".wb-reset").onclick = () => { stop(); i = -1; render(); };
+    el.querySelector(".wb-auto").onclick = () => {
+      if (timer) return stop();
+      if (i >= cfg.steps.length - 1) i = -1;
+      el.querySelector(".wb-auto").textContent = "⏸ 止める"; go(1);
+      timer = setInterval(() => { if (i >= cfg.steps.length - 1) return stop(); go(1); }, 1600);
+    };
+    el.tabIndex = 0;
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(-1); }
+      else if (e.key === "Home") { e.preventDefault(); stop(); i = -1; render(); }
+    });
     render();
     return el;
   }

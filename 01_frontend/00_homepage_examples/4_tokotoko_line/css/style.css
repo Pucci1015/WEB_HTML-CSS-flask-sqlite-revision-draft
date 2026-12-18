@@ -1,0 +1,1016 @@
+/* ==========================================================
+   とことこ線：駅の案内板ふうのデザイン
+   見どころ
+     ・路線図のナビ：ul::before で線を引き、li::before で駅の丸をのせる
+     ・電光掲示板：黒い背景にオレンジのドット文字。下の文字は @keyframes で流す
+     ・車両基地：作品のカードを電車の車両に見立てて、横スクロールで連結する（scroll-snap）
+     ・1日のダイヤ：Grid の「行」を時間にして、予定の長さだけ縦にのばす
+   ========================================================== */
+
+/* ---------- 色・サイズの変数 ---------- */
+:root {
+    --c-bg: #f4f6f8;        /* 背景（駅のかべ） */
+    --c-text: #1d2a3a;      /* 文字（こん色） */
+    --c-line: #c8d1db;      /* 枠線 */
+    --c-main: #f08300;      /* メイン（とことこ線のオレンジ） */
+    --c-green: #00a46b;     /* 2つめの路線色 */
+    --c-navy: #1d3a6b;
+    --c-led: #ff9d1a;       /* 電光掲示板の文字 */
+    --led: 'DotGothic16', monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--c-text);
+    background: var(--c-bg);
+    font-family: 'BIZ UDPGothic', sans-serif;
+    line-height: 1.8;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--c-navy);
+}
+
+.container {
+    width: min(100% - 32px, 1080px);
+    margin-inline: auto;
+    padding-block: 28px;
+}
+
+.narrow {
+    width: min(100% - 32px, 640px);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* 駅ナンバリング（TK01 など）の四角いマーク */
+.number {
+    display: inline-grid;
+    place-items: center;
+    min-width: 3.2em;
+    padding: 2px 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--c-text);
+    background: white;
+    border: 3px solid var(--c-main);
+    border-radius: 6px;
+}
+
+/* ---------- ヘッダー（路線図） ---------- */
+.site-header {
+    background: white;
+    border-bottom: 6px solid var(--c-main);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: min(100% - 32px, 1080px);
+    margin-inline: auto;
+    padding-block: 12px;
+}
+
+.site-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--c-text);
+    text-decoration: none;
+}
+
+.line-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: white;
+    background: var(--c-main);
+    border-radius: 50%;
+}
+
+.nav-toggle {
+    padding: 6px 14px;
+    font: inherit;
+    font-weight: 700;
+    color: white;
+    background: var(--c-navy);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.site-header nav {
+    width: 100%;
+}
+
+/* スマホ：路線図をたてに表示する */
+.nav-links {
+    position: relative;
+    display: none;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0 0 0 8px;
+}
+
+.nav-links.open {
+    display: grid;
+    gap: 4px;
+}
+
+.nav-links::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 19px;
+    width: 8px;
+    background: var(--c-main);
+    border-radius: 4px;
+}
+
+.nav-links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0 6px 40px;
+    font-weight: 700;
+    color: var(--c-text);
+    text-decoration: none;
+}
+
+/* 駅の丸 */
+.nav-links a::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    width: 26px;
+    height: 26px;
+    background: white;
+    border: 5px solid var(--c-main);
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.nav-links a:hover::before {
+    transform: scale(1.2);
+}
+
+/* いまいる駅：大きな丸と「いまここ」 */
+.nav-links a.current::before {
+    background: var(--c-main);
+    box-shadow: 0 0 0 5px rgb(240 131 0 / 0.3);
+}
+
+.nav-links a.current::after {
+    content: 'いまここ';
+    padding: 0 8px;
+    font-size: 0.7rem;
+    color: white;
+    background: var(--c-navy);
+    border-radius: 4px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--c-green);
+    outline-offset: 3px;
+}
+
+/* ---------- 共通の部品 ---------- */
+.button {
+    display: inline-block;
+    padding: 10px 22px;
+    font: inherit;
+    font-weight: 700;
+    color: white;
+    background: var(--c-navy);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.button:hover {
+    background: var(--c-main);
+    transform: translateY(-2px);
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    margin: 8px 0;
+}
+
+.page-title .number {
+    font-size: 0.9rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 48px;
+    font-size: 1.4rem;
+}
+
+/* 見出しの前の、2色の路線マーク */
+.section-title::before {
+    content: '';
+    width: 10px;
+    height: 1.4em;
+    background: linear-gradient(var(--c-main) 50%, var(--c-green) 50%);
+    border-radius: 3px;
+}
+
+.lead {
+    color: #4a5a6c;
+}
+
+/* ---------- 駅名標（ホーム） ---------- */
+.station-sign {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding: 40px 20px 0;
+    margin-top: 12px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgb(29 42 58 / 0.12);
+    overflow: hidden;
+    animation: sign-in 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes sign-in {
+    from { transform: translateY(-40px) rotate(-2deg); opacity: 0; }
+}
+
+.sign-number {
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    font-weight: 700;
+    line-height: 1.1;
+    border: 4px solid var(--c-main);
+    border-radius: 10px;
+}
+
+.station-sign h1 {
+    margin: 0;
+    font-size: clamp(3rem, 14vw, 6rem);
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+}
+
+.station-sign rt {
+    font-size: 0.22em;
+    letter-spacing: 0.4em;
+    color: #6b7c8f;
+}
+
+.station-sign h1 small {
+    display: block;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: #6b7c8f;
+}
+
+.sign-lead {
+    max-width: 36em;
+}
+
+/* 下の帯：オレンジと緑の2本線。左右に、となりの駅 */
+.sign-band {
+    display: flex;
+    justify-content: space-between;
+    width: calc(100% + 40px);
+    margin-top: 16px;
+    padding: 10px 24px;
+    background:
+        linear-gradient(var(--c-main) 0 70%, var(--c-green) 70%);
+}
+
+.sign-band a {
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+}
+
+.sign-band a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- 電光掲示板 ---------- */
+.led-board {
+    padding: 16px 20px;
+    color: var(--c-led);
+    background: #101418;
+    border: 8px solid #3a4450;
+    border-radius: 8px;
+    font-family: var(--led);
+    /* ドットの粒：細かい点を重ねる */
+    background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+
+.board-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #3a4450;
+}
+
+.board-head h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #8fd3ff;
+}
+
+.clock {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #7dff9a;
+    font-variant-numeric: tabular-nums;
+}
+
+.departures {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.2rem;
+}
+
+.departures th,
+.departures td {
+    padding: 8px 4px;
+    text-align: left;
+    border-bottom: 1px dashed #3a4450;
+}
+
+.departures thead th {
+    font-size: 0.8rem;
+    color: #8a96a3;
+}
+
+.departures a {
+    color: var(--c-led);
+    text-decoration: none;
+}
+
+.departures a:hover {
+    color: white;
+}
+
+.kind {
+    padding: 0 8px;
+    font-size: 0.9rem;
+    border: 2px solid currentColor;
+}
+
+.rapid   { color: #ff6b6b; }
+.local   { color: #7dff9a; }
+.express { color: #8fd3ff; }
+
+/* 流れる文字：横長の文字を、右から左へ動かす */
+.ticker {
+    margin: 12px 0 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker 22s linear infinite;
+}
+
+@keyframes ticker {
+    to { transform: translateX(-100%); }
+}
+
+/* ---------- 運行情報 ---------- */
+.news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.news-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--c-line);
+}
+
+.news-list time {
+    font-weight: 700;
+    color: #6b7c8f;
+}
+
+.chip {
+    padding: 0 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    background: var(--c-main);
+    border-radius: 999px;
+}
+
+.chip.ok {
+    background: var(--c-green);
+}
+
+/* ---------- プロフィール ---------- */
+.about-layout {
+    display: grid;
+    gap: 32px;
+    margin-top: 24px;
+}
+
+.profile-card {
+    padding: 24px;
+    text-align: center;
+    background: white;
+    border-top: 10px solid var(--c-main);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgb(29 42 58 / 0.08);
+}
+
+.profile-card img {
+    width: 140px;
+    border-radius: 50%;
+    background: var(--c-bg);
+}
+
+.profile-card h2 {
+    margin: 8px 0;
+    font-size: 1.8rem;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+}
+
+.badges li {
+    padding: 2px 12px;
+    font-size: 0.85rem;
+    background: var(--c-bg);
+    border: 2px solid var(--c-line);
+    border-radius: 999px;
+}
+
+.rank-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.rank-table caption {
+    text-align: left;
+    color: #6b7c8f;
+    padding-bottom: 8px;
+}
+
+.rank-table th,
+.rank-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--c-line);
+}
+
+.rank-table thead th {
+    color: white;
+    background: var(--c-navy);
+}
+
+.rank-table tbody th {
+    width: 3em;
+    font-size: 1.4rem;
+    color: var(--c-main);
+    text-align: center;
+}
+
+/* 1日のダイヤ：1行 = 1時間。--start と --end で、予定の行をきめる */
+.diagram {
+    display: grid;
+    grid-template-rows: repeat(11, 44px);
+    gap: 4px;
+    list-style: none;
+    padding: 0 0 0 16px;
+    border-left: 6px solid var(--c-navy);
+}
+
+.diagram li {
+    grid-row: var(--start) / var(--end);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    font-weight: 700;
+    color: white;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.diagram li:hover {
+    transform: translateX(8px);
+}
+
+.diagram time {
+    font-family: var(--led);
+    font-size: 1.1rem;
+}
+
+.dia-blue   { background: var(--c-navy); }
+.dia-green  { background: var(--c-green); }
+.dia-orange { background: var(--c-main); }
+
+/* ---------- 車両基地（制作実績） ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 20px;
+}
+
+/* 絞り込みボタン：路線カラーのラベル */
+.filters button {
+    padding: 4px 16px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--c-text);
+    background: white;
+    border: 2px solid var(--c-line);
+    border-left: 8px solid var(--c-main);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    border-color: var(--c-main);
+}
+
+.filters button.active {
+    color: white;
+    background: var(--c-main);
+    border-color: var(--c-main);
+}
+
+.status.error,
+.error {
+    color: #d9342b;
+    font-weight: 700;
+}
+
+/* 横スクロールの場所。下に線路をしく */
+.depot {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 16px 4px 44px;
+    background:
+        repeating-linear-gradient(90deg, #8a6a4a 0 10px, transparent 10px 28px) bottom 6px left 0 / 100% 14px no-repeat,
+        linear-gradient(#6b7c8f, #6b7c8f) bottom 16px left 0 / 100% 4px no-repeat,
+        linear-gradient(#6b7c8f, #6b7c8f) bottom 6px left 0 / 100% 4px no-repeat;
+}
+
+.train {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.work-card {
+    position: relative;
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 0.08s);
+}
+
+@keyframes arrive {
+    from { transform: translateX(120vw); }
+}
+
+.work-card.hidden {
+    display: none;
+}
+
+/* 車両と車両の連結器 */
+.work-card + .work-card::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    bottom: 34px;
+    width: 24px;
+    height: 8px;
+    background: #4a5a6c;
+}
+
+/* 車輪：車両の下に、黒い丸を2組 */
+.work-card::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: -20px;
+    height: 26px;
+    background:
+        radial-gradient(circle, #2a3440 9px, #8a96a3 10px 12px, transparent 13px) left / 52px 26px no-repeat,
+        radial-gradient(circle, #2a3440 9px, #8a96a3 10px 12px, transparent 13px) left 50px top 0 / 52px 26px no-repeat,
+        radial-gradient(circle, #2a3440 9px, #8a96a3 10px 12px, transparent 13px) right 50px top 0 / 52px 26px no-repeat,
+        radial-gradient(circle, #2a3440 9px, #8a96a3 10px 12px, transparent 13px) right / 52px 26px no-repeat;
+}
+
+/* 車両：銀色の車体、窓の列、オレンジと緑の帯 */
+.work-open {
+    --stripe: var(--c-main);
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    padding: 84px 18px 24px;
+    font: inherit;
+    color: var(--c-text);
+    text-align: left;
+    background:
+        linear-gradient(var(--stripe), var(--stripe)) left 0 top 66px / 100% 6px no-repeat,
+        linear-gradient(var(--c-green), var(--c-green)) left 0 top 72px / 100% 3px no-repeat,
+        linear-gradient(#ffffff, #dfe5ea);
+    border: 2px solid #9aa7b4;
+    border-radius: 18px 18px 6px 6px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* 窓の列 */
+.work-open::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    height: 40px;
+    background: repeating-linear-gradient(90deg, #7fb8e6 0 44px, transparent 44px 56px);
+    border-radius: 6px;
+}
+
+/* いちばん前の車両は、先頭の形にする */
+.work-card:first-child .work-open {
+    border-top-left-radius: 90px 60px;
+}
+
+.work-card[data-tags~="ゲーム"] .work-open { --stripe: #e6463c; }
+.work-card[data-tags~="Minecraft"] .work-open { --stripe: #3f9b3a; }
+
+.work-open:hover {
+    transform: translateY(-6px);
+}
+
+/* 行き先表示（番号）：小さな電光掲示板 */
+.work-number {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    padding: 0 8px;
+    font-family: var(--led);
+    color: var(--c-led);
+    background: #101418;
+    border-radius: 4px;
+}
+
+.work-number::before {
+    content: 'No.';
+}
+
+.work-open h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.work-date {
+    font-size: 0.85rem;
+    color: #6b7c8f;
+}
+
+.work-description {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.tag-list li {
+    padding: 0 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: white;
+    background: var(--c-navy);
+    border-radius: 4px;
+}
+
+.scroll-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+/* モーダル */
+.work-dialog {
+    width: min(100% - 32px, 560px);
+    padding: 0 28px 28px;
+    color: var(--c-text);
+    border: none;
+    border-radius: 12px;
+    border-top: 12px solid var(--c-main);
+}
+
+.work-dialog::backdrop {
+    background: rgb(29 42 58 / 0.6);
+}
+
+.work-dialog h2 {
+    font-size: 1.5rem;
+}
+
+.dialog-date {
+    font-weight: 700;
+    color: #6b7c8f;
+}
+
+.points li::marker {
+    content: '▶ ';
+    color: var(--c-main);
+}
+
+/* ---------- お問い合わせ（切符） ---------- */
+.ticket {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    padding: 28px 32px;
+    margin-top: 24px;
+    background-color: #f6ecd2;
+    /* 切符のうすい地もよう */
+    background-image: repeating-linear-gradient(45deg, rgb(240 131 0 / 0.07) 0 6px, transparent 6px 12px);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgb(29 42 58 / 0.15);
+}
+
+/* 左右の半円のきりこみ：背景と同じ色の丸を、ふちに重ねる */
+.ticket::before,
+.ticket::after {
+    content: '';
+    position: absolute;
+    top: 96px;
+    width: 28px;
+    height: 28px;
+    background: var(--c-bg);
+    border-radius: 50%;
+}
+
+.ticket::before { left: -14px; }
+.ticket::after  { right: -14px; }
+
+.ticket-head {
+    padding-bottom: 16px;
+    border-bottom: 2px dashed #b59a62;
+}
+
+.ticket-head p {
+    margin: 0;
+}
+
+.ticket-route {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.ticket-route span {
+    color: var(--c-main);
+}
+
+.field label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    color: var(--c-text);
+    background: rgb(255 255 255 / 0.8);
+    border: 2px solid #d8c69a;
+    border-radius: 6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--c-main);
+}
+
+.invalid {
+    border-color: #d9342b;
+}
+
+.field .error {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+}
+
+.ticket .button {
+    justify-self: start;
+}
+
+/* 改札のパンチ穴：送れたら、右上に穴があく */
+.punch {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--c-bg);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.3);
+    transform: scale(0);
+}
+
+.ticket.punched .punch {
+    animation: punch 0.3s cubic-bezier(0.3, 1.8, 0.6, 1) forwards;
+}
+
+@keyframes punch {
+    to { transform: scale(1); }
+}
+
+.contact-result {
+    margin-top: 24px;
+    padding: 12px;
+    text-align: center;
+    font-family: var(--led);
+    font-size: 1.1rem;
+    color: var(--c-led);
+    background: #101418;
+    border-radius: 8px;
+}
+
+.contact-result:empty {
+    display: none;
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+    margin-top: 48px;
+    text-align: center;
+    color: #6b7c8f;
+}
+
+.rail {
+    height: 40px;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(90deg, #8a6a4a 0 8px, transparent 8px 22px) bottom 0 left 0 / 100% 10px no-repeat,
+        linear-gradient(#6b7c8f, #6b7c8f) bottom 6px left 0 / 100% 3px no-repeat;
+}
+
+.mini-train {
+    display: inline-block;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    animation: run 14s linear infinite;
+}
+
+@keyframes run {
+    from { transform: translateX(-60vw); }
+    to   { transform: translateX(60vw); }
+}
+
+/* ---------- タブレット以上（768px）：路線図を横にする ---------- */
+@media (min-width: 768px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+        padding: 0;
+    }
+
+    .nav-links::before {
+        top: 13px;
+        bottom: auto;
+        left: 20px;
+        right: 20px;
+        width: auto;
+        height: 8px;
+    }
+
+    .nav-links a {
+        flex-direction: column;
+        gap: 2px;
+        padding: 38px 0 0;
+    }
+
+    .nav-links a::before {
+        top: 4px;
+        left: 50%;
+        margin-left: -13px;
+    }
+
+    .nav-links a.current::after {
+        position: absolute;
+        top: -22px;
+        white-space: nowrap;
+    }
+
+    .header-inner {
+        padding-top: 28px;
+    }
+
+    .sign-number {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+    }
+
+    .about-layout {
+        grid-template-columns: 300px 1fr;
+        align-items: start;
+    }
+}
+
+/* ---------- 広い画面（1100px 以上）：ロゴと路線図を横に並べる ---------- */
+@media (min-width: 1100px) {
+    .site-header nav {
+        width: 640px;
+    }
+
+    .nav-links {
+        margin-top: 0;
+    }
+}
+
+/* ---------- 動きを減らす設定のとき ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

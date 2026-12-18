@@ -1,0 +1,902 @@
+/* ==========================================================
+   PIXEL QUEST：レトロゲームの画面ふうのデザイン
+   見どころ
+     ・ドットの角：box-shadow を4方向にずらして、カクカクの枠を作る
+     ・ブラウン管のしま模様：body::after に repeating-linear-gradient
+     ・タイトル画面：@keyframes で、雲・星・キャラクターを動かす
+   ========================================================== */
+
+/* ---------- 色・サイズの変数 ---------- */
+:root {
+    --c-bg: #12103a;        /* 背景（夜空） */
+    --c-panel: #221f5c;     /* ウィンドウ */
+    --c-text: #f5f2ff;      /* 文字 */
+    --c-line: #8f88ff;      /* 枠線 */
+    --c-main: #3cff8f;      /* メイン（緑） */
+    --c-accent: #ff4fa8;    /* アクセント（ピンク） */
+    --c-gold: #ffd23f;      /* コイン */
+    --px: 4px;              /* ドット1つの大きさ */
+    --font: 'DotGothic16', 'Courier New', monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font);
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+}
+
+/* ブラウン管テレビのような横じま（画面の上に重ねるだけ。クリックは下に通す） */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.18) 0 2px, transparent 2px 4px);
+    z-index: 100;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;   /* ドット絵をぼかさずに拡大する */
+}
+
+a {
+    color: var(--c-main);
+}
+
+.container {
+    width: min(100% - 32px, 1000px);
+    margin-inline: auto;
+    padding-block: 32px;
+}
+
+.narrow {
+    width: min(100% - 32px, 640px);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* ---------- ドットの枠（何度も使うのでまとめておく） ---------- */
+.pixel-box,
+.message-window,
+.menu-card,
+.chara-card,
+.tabs,
+.work-open,
+.contact-form,
+.work-dialog {
+    background: var(--c-panel);
+    border: none;
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--c-line),
+        0 var(--px) 0 0 var(--c-line),
+        calc(var(--px) * -1) 0 0 0 var(--c-line),
+        var(--px) 0 0 0 var(--c-line),
+        0 0 0 var(--px) var(--c-bg) inset;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(18 16 58 / 0.92);
+    border-bottom: var(--px) solid var(--c-line);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: min(100% - 32px, 1000px);
+    margin-inline: auto;
+    padding-block: 8px;
+}
+
+.site-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--c-gold);
+    font-size: 1.4rem;
+    text-decoration: none;
+    text-shadow: 3px 3px 0 var(--c-accent);
+}
+
+/* くるくる回るコイン */
+.coin {
+    width: 18px;
+    height: 18px;
+    background: var(--c-gold);
+    border: 3px solid #b8860b;
+    animation: coin-spin 1.2s steps(6) infinite;
+}
+
+@keyframes coin-spin {
+    50% { transform: scaleX(0.15); }
+}
+
+.nav-toggle {
+    font: inherit;
+    color: var(--c-text);
+    background: var(--c-accent);
+    border: none;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links.open {
+    display: block;
+    width: 100%;
+}
+
+.site-header nav {
+    width: 100%;
+}
+
+.nav-links a {
+    display: block;
+    padding: 8px 12px 8px 28px;
+    color: var(--c-text);
+    text-decoration: none;
+    position: relative;
+}
+
+.nav-links small {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--c-line);
+    line-height: 1;
+}
+
+/* ゲームのメニューのカーソル「▶」：ホバー・選択中だけ表示 */
+.nav-links a::before {
+    content: '▶';
+    position: absolute;
+    left: 6px;
+    color: var(--c-gold);
+    opacity: 0;
+}
+
+.nav-links a:hover::before,
+.nav-links a:focus-visible::before,
+.nav-links a.current::before {
+    opacity: 1;
+    animation: blink 0.8s steps(2) infinite;
+}
+
+.nav-links a.current {
+    color: var(--c-gold);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px dashed var(--c-gold);
+    outline-offset: 3px;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ---------- タイトル画面（ホーム） ---------- */
+.title-screen {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 12px;
+    min-height: min(100vh - 70px, 820px);
+    padding: 40px 16px 140px;
+    text-align: center;
+    background: linear-gradient(to bottom, #0b0930, #2d1b69 60%, #5a2a82);
+}
+
+/* 星：小さな点を box-shadow でたくさん置き、点滅させる */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 3px;
+    background: white;
+    box-shadow:
+        10vw 8vh white, 25vw 20vh #ffd23f, 40vw 6vh white, 62vw 15vh white, 80vw 9vh #3cff8f,
+        92vw 30vh white, 15vw 40vh white, 70vw 42vh #ff4fa8, 50vw 30vh white, 33vw 55vh white,
+        86vw 55vh white, 5vw 65vh #ffd23f, 58vw 60vh white;
+    animation: blink 2s steps(2) infinite;
+}
+
+.cloud {
+    position: absolute;
+    width: 96px;
+    height: 24px;
+    background: rgb(255 255 255 / 0.25);
+    box-shadow: 24px -16px 0 rgb(255 255 255 / 0.25), 48px 0 0 rgb(255 255 255 / 0.25);
+    animation: cloud-move 40s linear infinite;
+}
+
+.cloud-1 { top: 18%; }
+.cloud-2 { top: 48%; animation-duration: 60s; animation-delay: -30s; }
+
+@keyframes cloud-move {
+    from { transform: translateX(-200px); }
+    to   { transform: translateX(110vw); }
+}
+
+.logo {
+    position: relative;
+    margin: 0;
+    font-size: clamp(3rem, 14vw, 7rem);
+    line-height: 1;
+    color: var(--c-gold);
+    /* 文字を何重にもずらして、立体的なロゴにする */
+    text-shadow:
+        4px 4px 0 var(--c-accent),
+        8px 8px 0 #7b2cbf,
+        12px 12px 0 rgb(0 0 0 / 0.4);
+    animation: logo-in 1s steps(8) both;
+}
+
+@keyframes logo-in {
+    from { transform: translateY(-100vh); }
+}
+
+.subtitle {
+    position: relative;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.hero-avatar {
+    position: relative;
+    width: 128px;
+    animation: bob 1s steps(2) infinite;
+}
+
+@keyframes bob {
+    50% { transform: translateY(-8px); }
+}
+
+.press-start {
+    position: relative;
+    color: var(--c-text);
+    font-size: 1.3rem;
+    text-decoration: none;
+    animation: blink 1s steps(2) infinite;
+}
+
+.press-start:hover {
+    color: var(--c-main);
+    animation: none;
+}
+
+/* 地面：草（緑）と土（茶色）のしま模様をグラデーションで作る */
+.ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 96px;
+    background:
+        repeating-linear-gradient(90deg, #3e8e3e 0 32px, #4caf50 32px 64px) top / 100% 24px no-repeat,
+        repeating-conic-gradient(#8b5a2b 0 25%, #a0522d 0 50%) 0 0 / 32px 32px;
+}
+
+/* ---------- メッセージウィンドウ ---------- */
+.message-window {
+    position: relative;
+    padding: 24px 24px 32px;
+    margin-top: -64px;
+    font-size: 1.1rem;
+}
+
+.speaker {
+    position: absolute;
+    top: -20px;
+    left: 16px;
+    margin: 0;
+    padding: 0 12px;
+    background: var(--c-accent);
+}
+
+#message-text {
+    margin: 0;
+    min-height: 5.4em;
+}
+
+.next-arrow {
+    position: absolute;
+    right: 16px;
+    bottom: 8px;
+    color: var(--c-gold);
+    animation: blink 0.6s steps(2) infinite;
+}
+
+/* ---------- 見出し ---------- */
+.page-title {
+    font-size: clamp(2rem, 7vw, 3rem);
+    color: var(--c-gold);
+    text-shadow: 4px 4px 0 var(--c-accent);
+    margin: 0 0 8px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.4rem;
+}
+
+.section-title::after {
+    content: '';
+    flex: 1;
+    height: var(--px);
+    background: repeating-linear-gradient(90deg, var(--c-line) 0 8px, transparent 8px 16px);
+}
+
+/* ---------- メニュー（Grid） ---------- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+}
+
+.menu-card {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 24px;
+    color: var(--c-text);
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: transform 0.1s steps(2);
+}
+
+.menu-card small {
+    font-size: 0.85rem;
+    color: var(--c-line);
+}
+
+.menu-icon {
+    font-size: 3rem;
+}
+
+.menu-card:hover,
+.menu-card:focus-visible {
+    transform: translate(-4px, -4px);
+    background: var(--c-accent);
+}
+
+/* ---------- お知らせ ---------- */
+.news-list {
+    list-style: none;
+    padding: 0;
+}
+
+.news-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-bottom: 2px dashed var(--c-line);
+}
+
+.news-list time {
+    color: var(--c-main);
+}
+
+/* ---------- ステータス（プロフィール） ---------- */
+.status-layout {
+    display: grid;
+    gap: 32px;
+    margin-block: 32px 48px;
+}
+
+.chara-card {
+    padding: 24px;
+    text-align: center;
+}
+
+.chara-card h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--c-gold);
+}
+
+.chara-card p {
+    margin: 4px 0;
+}
+
+.chara-level strong {
+    font-size: 2rem;
+    color: var(--c-main);
+}
+
+.exp-bar {
+    display: block;
+    height: 12px;
+    margin-top: 4px;
+    background: var(--c-bg);
+}
+
+.exp-bar span {
+    display: block;
+    width: var(--v);
+    height: 100%;
+    background: repeating-linear-gradient(90deg, var(--c-gold) 0 8px, #f5a623 8px 12px);
+}
+
+/* タブ */
+.tabs {
+    padding: 16px;
+}
+
+.tab-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tab-buttons button {
+    font: inherit;
+    color: var(--c-text);
+    background: var(--c-bg);
+    border: 2px solid var(--c-line);
+    padding: 4px 16px;
+    cursor: pointer;
+}
+
+.tab-buttons button:hover {
+    border-color: var(--c-main);
+}
+
+.tab-buttons button[aria-selected="true"] {
+    background: var(--c-main);
+    border-color: var(--c-main);
+    color: var(--c-bg);
+}
+
+.stat-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stat-table caption {
+    text-align: left;
+    color: var(--c-line);
+    padding-bottom: 8px;
+}
+
+.stat-table th,
+.stat-table td {
+    padding: 8px;
+    border-bottom: 2px dashed var(--c-line);
+    text-align: left;
+}
+
+.stat-table thead th {
+    color: var(--c-gold);
+}
+
+/* 数字の横に、ゲームのゲージを出す */
+.meter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.meter::after {
+    content: '';
+    flex: 1;
+    min-width: 60px;
+    height: 12px;
+    background:
+        linear-gradient(90deg, var(--c-main) var(--v), transparent var(--v)),
+        var(--c-bg);
+    animation: gauge 1s steps(10) both;
+}
+
+@keyframes gauge {
+    from { clip-path: inset(0 100% 0 0); }
+}
+
+.equip div {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    padding: 8px 0;
+    border-bottom: 2px dashed var(--c-line);
+}
+
+.equip dt {
+    color: var(--c-gold);
+}
+
+.equip dd {
+    margin: 0;
+}
+
+.quest-log {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-left: var(--px) solid var(--c-main);
+}
+
+.quest-log li {
+    position: relative;
+    padding: 0 0 16px 24px;
+}
+
+.quest-log li::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 8px;
+    width: 16px;
+    height: 16px;
+    background: var(--c-gold);
+}
+
+.quest-log span {
+    display: block;
+    color: var(--c-main);
+}
+
+/* 持ち物（インベントリ）：Minecraft のような 3×3 のマス */
+.inventory {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 8px;
+    justify-content: center;
+    list-style: none;
+    padding: 16px;
+    background: #3a3a3a;
+    width: max-content;
+    margin-inline: auto;
+    border: var(--px) solid #8b8b8b;
+}
+
+.inventory li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    font-size: 2.2rem;
+    background: #8b8b8b;
+    box-shadow: inset 4px 4px 0 #373737, inset -4px -4px 0 #ffffff;
+    cursor: help;
+}
+
+/* マウスを乗せると名前（data-name）を出す */
+.inventory li::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: calc(100% + 4px);
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    background: #1a0b2e;
+    border: 2px solid #5b2a9e;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.inventory li:hover::after {
+    opacity: 1;
+}
+
+.inventory .locked {
+    filter: grayscale(1) brightness(0.6);
+}
+
+/* ---------- 制作実績（ステージ） ---------- */
+.lead {
+    color: #cfcaff;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 24px;
+}
+
+.filters button,
+.button {
+    font: inherit;
+    color: var(--c-text);
+    background: var(--c-panel);
+    border: 2px solid var(--c-line);
+    padding: 4px 14px;
+    cursor: pointer;
+}
+
+.filters button:hover,
+.button:hover {
+    border-color: var(--c-main);
+    color: var(--c-main);
+}
+
+.filters button.active {
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+    color: white;
+}
+
+.status.error,
+.error {
+    color: #ff7b7b;
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+}
+
+.work-card {
+    animation: card-in 0.4s steps(4) both;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes card-in {
+    from { opacity: 0; transform: translateY(24px); }
+}
+
+.work-card.hidden {
+    display: none;
+}
+
+/* カード：ゲームのカセットの形。上の帯の色をジャンルで変える */
+.work-open {
+    --band: var(--c-line);
+    position: relative;
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    padding: 56px 20px 20px;
+    font: inherit;
+    color: var(--c-text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s steps(3);
+}
+
+.work-open::before {
+    content: 'STAGE';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    padding: 6px 16px;
+    background: var(--band);
+    color: var(--c-bg);
+}
+
+.work-card[data-tags~="ゲーム"] .work-open { --band: var(--c-main); }
+.work-card[data-tags~="Minecraft"] .work-open { --band: #8bc34a; }
+.work-card[data-tags~="HTML/CSS"] .work-open { --band: var(--c-gold); }
+
+.work-number {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    font-size: 1.8rem;
+    line-height: 40px;
+    color: var(--c-bg);
+}
+
+.work-open:hover {
+    transform: translate(-4px, -4px) rotate(-1deg);
+}
+
+.work-open h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--c-gold);
+}
+
+.work-date {
+    color: var(--c-line);
+    font-size: 0.85rem;
+}
+
+.work-description {
+    margin: 0;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+}
+
+.tag-list li {
+    padding: 0 8px;
+    font-size: 0.8rem;
+    background: var(--c-bg);
+    border: 2px solid var(--c-line);
+}
+
+/* モーダル */
+.work-dialog {
+    width: min(100% - 32px, 560px);
+    padding: 32px;
+    color: var(--c-text);
+}
+
+.work-dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+}
+
+.work-dialog h2 {
+    margin-top: 0;
+    color: var(--c-gold);
+}
+
+.dialog-date {
+    color: var(--c-line);
+}
+
+.points li::marker {
+    content: '★ ';
+    color: var(--c-gold);
+}
+
+.work-dialog .button {
+    margin-top: 16px;
+}
+
+/* ---------- つうしん（お問い合わせ） ---------- */
+.contact-form {
+    display: grid;
+    gap: 16px;
+    padding: 32px 24px;
+    margin-top: 24px;
+}
+
+.save-slot {
+    margin: 0;
+    color: var(--c-main);
+}
+
+.field label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    color: var(--c-text);
+    background: var(--c-bg);
+    border: 2px solid var(--c-line);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--c-main);
+}
+
+.invalid {
+    border-color: #ff7b7b;
+}
+
+.field .error {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+}
+
+.contact-form .button {
+    justify-self: start;
+    font-size: 1.1rem;
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+}
+
+.save-result {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--c-gold);
+}
+
+.save-result.show {
+    animation: blink 0.25s steps(2) 6;
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+    text-align: center;
+    margin-top: 48px;
+}
+
+.footer-ground {
+    height: 32px;
+    margin: 0;
+    background: repeating-linear-gradient(90deg, #3e8e3e 0 32px, #4caf50 32px 64px);
+}
+
+/* ---------- 広い画面（768px 以上） ---------- */
+@media (min-width: 768px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .site-header nav {
+        width: auto;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 4px;
+    }
+
+    .nav-links a {
+        text-align: center;
+    }
+
+    .status-layout {
+        grid-template-columns: 280px 1fr;
+        align-items: start;
+    }
+
+    .chara-card {
+        position: sticky;
+        top: 90px;
+    }
+
+    .inventory {
+        grid-template-columns: repeat(9, 72px);
+    }
+}
+
+/* ---------- 動きを減らす設定のとき ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
